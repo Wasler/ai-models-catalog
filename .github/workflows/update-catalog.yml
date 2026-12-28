@@ -1,0 +1,58 @@
+name: Update AI Models Catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_icons:
+        description: "Skip re-downloading SVG icons"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    # Weekly refresh every Monday at 04:00 UTC
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  build-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full catalog build, validation, and QA audit
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          ARGS="--with-qa"
+          if [ "${{ inputs.skip_icons }}" = "true" ]; then
+            ARGS="$ARGS --skip-icons"
+          fi
+          python3 scripts/build_all.py $ARGS
+
+      - name: Commit and push updated data & icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ icons/
+          if git diff --cached --quiet; then
+            echo "No catalog changes detected."
+          else
+            TOTAL=$(python3 -c "import json; print(json.load(open('data/manifest.json'))['total_models'])")
+            git commit -m "chore(catalog): weekly refresh (${TOTAL} models)"
+            git push
+          fi

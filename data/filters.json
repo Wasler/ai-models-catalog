@@ -1,0 +1,2242 @@
+{
+  "version": "1.0.0",
+  "languages": [
+    "en",
+    "uk"
+  ],
+  "primary_categories": [
+    {
+      "id": "llm",
+      "label": {
+        "en": "General Text & Chat LLMs",
+        "uk": "Текстові та чат-моделі (LLM)"
+      },
+      "description": {
+        "en": "General-purpose conversational, writing, summarization, and instruction-following language models.",
+        "uk": "Універсальні мовні моделі для діалогу, написання текстів, узагальнення та виконання інструкцій."
+      },
+      "group_id": "text_reasoning",
+      "group": {
+        "en": "Text & Reasoning",
+        "uk": "Текст і міркування"
+      },
+      "icon_hint": "message-square"
+    },
+    {
+      "id": "reasoning",
+      "label": {
+        "en": "Reasoning & Thinking Models",
+        "uk": "Моделі міркувань (Reasoning)"
+      },
+      "description": {
+        "en": "Chain-of-thought and test-time compute models built for multi-step math, science, and complex logic.",
+        "uk": "Моделі з покроковим мисленням для складної математики, наукових задач і багатокрокової логіки."
+      },
+      "group_id": "text_reasoning",
+      "group": {
+        "en": "Text & Reasoning",
+        "uk": "Текст і міркування"
+      },
+      "icon_hint": "brain"
+    },
+    {
+      "id": "coding",
+      "label": {
+        "en": "Code Generation & Software Engineering",
+        "uk": "Програмування та генерація коду"
+      },
+      "description": {
+        "en": "Models specialized in writing, refactoring, debugging, code completion, and autonomous software engineering.",
+        "uk": "Моделі для написання, рефакторингу, налагодження, автодоповнення коду та інженерних задач."
+      },
+      "group_id": "text_reasoning",
+      "group": {
+        "en": "Text & Reasoning",
+        "uk": "Текст і міркування"
+      },
+      "icon_hint": "code-2"
+    },
+    {
+      "id": "multimodal_vlm",
+      "label": {
+        "en": "Multimodal & Vision-Language (VLM)",
+        "uk": "Мультимодальні моделі (VLM)"
+      },
+      "description": {
+        "en": "Models that understand images, screenshots, charts, video frames, and text in a single conversation.",
+        "uk": "Моделі, які одночасно розуміють зображення, скриншоти, графіки, відео та текст."
+      },
+      "group_id": "vision_multimodal",
+      "group": {
+        "en": "Vision & Multimodal",
+        "uk": "Зір і мультимодальність"
+      },
+      "icon_hint": "eye"
+    },
+    {
+      "id": "image_generation",
+      "label": {
+        "en": "Text-to-Image Generation",
+        "uk": "Генерація зображень"
+      },
+      "description": {
+        "en": "Diffusion and autoregressive models that create illustrations, photos, and design assets from text prompts.",
+        "uk": "Дифузійні та авторегресивні моделі для створення ілюстрацій, фото й графіки за текстовим описом."
+      },
+      "group_id": "creative_media",
+      "group": {
+        "en": "Image, Video & 3D",
+        "uk": "Зображення, відео та 3D"
+      },
+      "icon_hint": "image"
+    },
+    {
+      "id": "image_editing",
+      "label": {
+        "en": "Image-to-Image & Image Editing",
+        "uk": "Редагування зображень"
+      },
+      "description": {
+        "en": "Models for inpainting, outpainting, upscaling, style transfer, ControlNet guidance, and prompt-based edits.",
+        "uk": "Моделі для домальовування, масштабування (апскейлу), перенесення стилю та редагування зображень за запитом."
+      },
+      "group_id": "creative_media",
+      "group": {
+        "en": "Image, Video & 3D",
+        "uk": "Зображення, відео та 3D"
+      },
+      "icon_hint": "wand-2"
+    },
+    {
+      "id": "video_generation",
+      "label": {
+        "en": "Text-to-Video & Image-to-Video",
+        "uk": "Генерація відео"
+      },
+      "description": {
+        "en": "Models that synthesize motion video clips from text prompts, reference frames, or camera controls.",
+        "uk": "Моделі для створення відеокліпів із тексту, стартового зображення або керування камерою."
+      },
+      "group_id": "creative_media",
+      "group": {
+        "en": "Image, Video & 3D",
+        "uk": "Зображення, відео та 3D"
+      },
+      "icon_hint": "video"
+    },
+    {
+      "id": "audio_tts",
+      "label": {
+        "en": "Text-to-Speech (TTS) & Voice Cloning",
+        "uk": "Синтез мовлення (TTS) і клонування голосу"
+      },
+      "description": {
+        "en": "Speech synthesis models that turn text into natural voices, narration, dialogue, and cloned speaker audio.",
+        "uk": "Моделі озвучення тексту природними голосами, дикторського читання, діалогів і клонування голосу."
+      },
+      "group_id": "audio_voice",
+      "group": {
+        "en": "Audio & Voice",
+        "uk": "Аудіо та голос"
+      },
+      "icon_hint": "volume-2"
+    },
+    {
+      "id": "audio_stt",
+      "label": {
+        "en": "Speech-to-Text (ASR / Transcription)",
+        "uk": "Розпізнавання мовлення (STT / транскрибація)"
+      },
+      "description": {
+        "en": "Automatic speech recognition models for transcribing meetings, podcasts, subtitles, and voice commands.",
+        "uk": "Моделі розпізнавання мовлення для транскрибації зустрічей, подкастів, субтитрів і голосових команд."
+      },
+      "group_id": "audio_voice",
+      "group": {
+        "en": "Audio & Voice",
+        "uk": "Аудіо та голос"
+      },
+      "icon_hint": "mic"
+    },
+    {
+      "id": "audio_music",
+      "label": {
+        "en": "Music & Sound Effects Generation",
+        "uk": "Генерація музики та звукових ефектів"
+      },
+      "description": {
+        "en": "Models that compose full songs with vocals, instrumental tracks, ambient audio, and foley sound effects.",
+        "uk": "Моделі для створення пісень із вокалом, інструментальних композицій і звукових ефектів."
+      },
+      "group_id": "audio_voice",
+      "group": {
+        "en": "Audio & Voice",
+        "uk": "Аудіо та голос"
+      },
+      "icon_hint": "music"
+    },
+    {
+      "id": "audio_realtime",
+      "label": {
+        "en": "Realtime Voice & Audio-to-Audio",
+        "uk": "Голосовий діалог у реальному часі"
+      },
+      "description": {
+        "en": "Low-latency native speech-to-speech and full-duplex conversational voice models.",
+        "uk": "Моделі миттєвого голосового спілкування audio-to-audio з мінімальною затримкою."
+      },
+      "group_id": "audio_voice",
+      "group": {
+        "en": "Audio & Voice",
+        "uk": "Аудіо та голос"
+      },
+      "icon_hint": "audio-waveform"
+    },
+    {
+      "id": "audio_classification",
+      "label": {
+        "en": "Audio Classification & Understanding",
+        "uk": "Класифікація та аналіз аудіо"
+      },
+      "description": {
+        "en": "Models for sound event detection, speaker identification, emotion recognition, and audio embeddings.",
+        "uk": "Моделі для розпізнавання звукових подій, ідентифікації диктора, емоцій та аналізу аудіопотоку."
+      },
+      "group_id": "audio_voice",
+      "group": {
+        "en": "Audio & Voice",
+        "uk": "Аудіо та голос"
+      },
+      "icon_hint": "ear"
+    },
+    {
+      "id": "embeddings",
+      "label": {
+        "en": "Text & Multimodal Embeddings",
+        "uk": "Ембединги (векторні подання)"
+      },
+      "description": {
+        "en": "Dense and sparse embedding encoders for semantic search, RAG retrieval, clustering, and similarity.",
+        "uk": "Векторні енкодери тексту й медіа для семантичного пошуку, RAG, кластеризації та порівняння змісту."
+      },
+      "group_id": "retrieval_nlp",
+      "group": {
+        "en": "Search, Retrieval & NLP",
+        "uk": "Пошук, RAG і NLP"
+      },
+      "icon_hint": "layers"
+    },
+    {
+      "id": "rerank",
+      "label": {
+        "en": "Reranking & Retrieval Scoring",
+        "uk": "Переранжування пошуку (Rerank)"
+      },
+      "description": {
+        "en": "Cross-encoder and listwise rerankers that score query-document relevance to boost RAG accuracy.",
+        "uk": "Крос-енкодери для точного ранжування результатів пошуку та підвищення якості RAG-систем."
+      },
+      "group_id": "retrieval_nlp",
+      "group": {
+        "en": "Search, Retrieval & NLP",
+        "uk": "Пошук, RAG і NLP"
+      },
+      "icon_hint": "arrow-up-down"
+    },
+    {
+      "id": "translation",
+      "label": {
+        "en": "Machine Translation",
+        "uk": "Машинний переклад"
+      },
+      "description": {
+        "en": "Dedicated neural translation models supporting bilingual and massively multilingual language pairs.",
+        "uk": "Спеціалізовані нейромережеві моделі для швидкого двомовного та багатомовного перекладу."
+      },
+      "group_id": "retrieval_nlp",
+      "group": {
+        "en": "Search, Retrieval & NLP",
+        "uk": "Пошук, RAG і NLP"
+      },
+      "icon_hint": "languages"
+    },
+    {
+      "id": "ocr_document",
+      "label": {
+        "en": "OCR & Document Understanding",
+        "uk": "OCR та аналіз документів"
+      },
+      "description": {
+        "en": "Optical character recognition, PDF-to-Markdown parsing, layout extraction, and document QA models.",
+        "uk": "Розпізнавання тексту на сканах і PDF, конвертація таблиць у Markdown та відповіді за документами."
+      },
+      "group_id": "vision_multimodal",
+      "group": {
+        "en": "Vision & Multimodal",
+        "uk": "Зір і мультимодальність"
+      },
+      "icon_hint": "file-scan"
+    },
+    {
+      "id": "classification",
+      "label": {
+        "en": "Text & Zero-Shot Classification",
+        "uk": "Класифікація тексту"
+      },
+      "description": {
+        "en": "Encoder models for sentiment analysis, topic routing, NLI, zero-shot labeling, and entity extraction.",
+        "uk": "Енкодери для аналізу тональності, визначення тематики, NLI, zero-shot тегування та витягування сутностей."
+      },
+      "group_id": "retrieval_nlp",
+      "group": {
+        "en": "Search, Retrieval & NLP",
+        "uk": "Пошук, RAG і NLP"
+      },
+      "icon_hint": "tags"
+    },
+    {
+      "id": "vision_detection",
+      "label": {
+        "en": "Object Detection & Vision Analysis",
+        "uk": "Виявлення об'єктів"
+      },
+      "description": {
+        "en": "Computer vision models for bounding-box detection, open-vocabulary localization, and visual recognition.",
+        "uk": "Моделі комп'ютерного зору для пошуку об'єктів на зображеннях і відео, рамок локалізації та розпізнавання."
+      },
+      "group_id": "vision_multimodal",
+      "group": {
+        "en": "Vision & Multimodal",
+        "uk": "Зір і мультимодальність"
+      },
+      "icon_hint": "scan-search"
+    },
+    {
+      "id": "vision_segmentation",
+      "label": {
+        "en": "Image Segmentation & Matting",
+        "uk": "Сегментація зображень і вирізання фону"
+      },
+      "description": {
+        "en": "Pixel-level semantic, instance, promptable segmentation, and crisp background removal models.",
+        "uk": "Попіксельна сегментація об'єктів, побудова масок і точне видалення фону."
+      },
+      "group_id": "vision_multimodal",
+      "group": {
+        "en": "Vision & Multimodal",
+        "uk": "Зір і мультимодальність"
+      },
+      "icon_hint": "scissors"
+    },
+    {
+      "id": "vision_depth",
+      "label": {
+        "en": "Depth Estimation & Spatial Vision",
+        "uk": "Оцінка глибини та просторовий зір"
+      },
+      "description": {
+        "en": "Monocular depth estimation, surface normals, and 3D scene geometry recovery from 2D images.",
+        "uk": "Побудова карт глибини, нормалей поверхні та відновлення просторової геометрії зі звичайних фото."
+      },
+      "group_id": "vision_multimodal",
+      "group": {
+        "en": "Vision & Multimodal",
+        "uk": "Зір і мультимодальність"
+      },
+      "icon_hint": "layers-3"
+    },
+    {
+      "id": "model_3d",
+      "label": {
+        "en": "3D Asset Generation (Text/Image-to-3D)",
+        "uk": "Генерація 3D-моделей"
+      },
+      "description": {
+        "en": "Models that generate textured 3D meshes, Gaussian splats, and game-ready assets from text or images.",
+        "uk": "Моделі для створення 3D-мешів із текстурами та ігрових асетів із тексту чи одного зображення."
+      },
+      "group_id": "creative_media",
+      "group": {
+        "en": "Image, Video & 3D",
+        "uk": "Зображення, відео та 3D"
+      },
+      "icon_hint": "box"
+    },
+    {
+      "id": "moderation_safety",
+      "label": {
+        "en": "Content Moderation & Guardrails",
+        "uk": "Модерація та безпека (Guardrails)"
+      },
+      "description": {
+        "en": "Safety classifiers, prompt-injection detectors, toxicity filters, and policy compliance guardrails.",
+        "uk": "Класифікатори безпеки, детектори prompt-ін'єкцій, фільтри токсичності та модерація контенту."
+      },
+      "group_id": "retrieval_nlp",
+      "group": {
+        "en": "Search, Retrieval & NLP",
+        "uk": "Пошук, RAG і NLP"
+      },
+      "icon_hint": "shield-alert"
+    },
+    {
+      "id": "search_agent",
+      "label": {
+        "en": "Web Search & Specialized Agent Models",
+        "uk": "Вебпошук та агентні моделі"
+      },
+      "description": {
+        "en": "Search-grounded answer engines, computer-use agents, browser operators, and tool-orchestrating models.",
+        "uk": "Моделі з живим вебпошуком, керуванням комп'ютером, браузером і викликом зовнішніх інструментів."
+      },
+      "group_id": "text_reasoning",
+      "group": {
+        "en": "Text & Reasoning",
+        "uk": "Текст і міркування"
+      },
+      "icon_hint": "globe"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "chat",
+      "label": {
+        "en": "Chat & Conversation",
+        "uk": "Чат і діалог"
+      },
+      "description": {
+        "en": "Interactive multi-turn conversation and general assistant tasks.",
+        "uk": "Багатоходовий діалог і завдання універсального асистента."
+      },
+      "related_categories": [
+        "llm",
+        "reasoning",
+        "multimodal_vlm"
+      ]
+    },
+    {
+      "id": "reasoning",
+      "label": {
+        "en": "Deep Reasoning",
+        "uk": "Глибокі міркування"
+      },
+      "description": {
+        "en": "Step-by-step analytical thinking, logic proofs, and complex problem solving.",
+        "uk": "Покроковий аналіз, логічні висновки та розв'язання складних задач."
+      },
+      "related_categories": [
+        "reasoning",
+        "llm",
+        "coding"
+      ]
+    },
+    {
+      "id": "coding",
+      "label": {
+        "en": "Coding & Debugging",
+        "uk": "Програмування та налагодження"
+      },
+      "description": {
+        "en": "Writing, reviewing, refactoring, and debugging source code across languages.",
+        "uk": "Написання, рев'ю, рефакторинг і налагодження коду різними мовами програмування."
+      },
+      "related_categories": [
+        "coding",
+        "reasoning",
+        "llm"
+      ]
+    },
+    {
+      "id": "agents",
+      "label": {
+        "en": "Autonomous Agents",
+        "uk": "Автономні агенти"
+      },
+      "description": {
+        "en": "Multi-step planning, computer use, and autonomous workflow execution.",
+        "uk": "Багатокрокове планування, керування інтерфейсами та автономне виконання завдань."
+      },
+      "related_categories": [
+        "search_agent",
+        "coding",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "function_calling",
+      "label": {
+        "en": "Function & Tool Calling",
+        "uk": "Виклик функцій та інструментів"
+      },
+      "description": {
+        "en": "Invoking external APIs, MCP tools, and structured function schemas reliably.",
+        "uk": "Надійний виклик зовнішніх API, інструментів і функцій за схемою."
+      },
+      "related_categories": [
+        "llm",
+        "coding",
+        "search_agent",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "vision",
+      "label": {
+        "en": "Image Understanding (Vision)",
+        "uk": "Розуміння зображень"
+      },
+      "description": {
+        "en": "Visual Q&A, chart reading, UI screenshot analysis, and image captioning.",
+        "uk": "Відповіді за зображеннями, читання графіків, аналіз скриншотів і опис сцен."
+      },
+      "related_categories": [
+        "multimodal_vlm",
+        "ocr_document"
+      ]
+    },
+    {
+      "id": "ocr",
+      "label": {
+        "en": "OCR (Text Extraction)",
+        "uk": "OCR (розпізнавання тексту)"
+      },
+      "description": {
+        "en": "Extracting printed, handwritten, and mathematical text from images and PDFs.",
+        "uk": "Вилучення друкованого, рукописного тексту й формул із зображень і PDF."
+      },
+      "related_categories": [
+        "ocr_document",
+        "multimodal_vlm"
+      ]
+    },
+    {
+      "id": "document_qa",
+      "label": {
+        "en": "Document Q&A & Parsing",
+        "uk": "Аналіз документів і таблиць"
+      },
+      "description": {
+        "en": "Parsing multi-page PDFs, invoices, forms, tables, and answering document queries.",
+        "uk": "Обробка багатосторінкових PDF, рахунків, форм і таблиць із відповідями на запитання."
+      },
+      "related_categories": [
+        "ocr_document",
+        "multimodal_vlm"
+      ]
+    },
+    {
+      "id": "text_to_image",
+      "label": {
+        "en": "Text-to-Image",
+        "uk": "Текст у зображення"
+      },
+      "description": {
+        "en": "Generating original images from natural-language prompts.",
+        "uk": "Створення нових зображень за текстовим описом."
+      },
+      "related_categories": [
+        "image_generation"
+      ]
+    },
+    {
+      "id": "image_editing",
+      "label": {
+        "en": "Image Editing",
+        "uk": "Редагування зображень"
+      },
+      "description": {
+        "en": "Instruction-guided photo retouching, object swapping, and relighting.",
+        "uk": "Зміна деталей, заміна об'єктів, ретуш і переосвітлення зображень за інструкцією."
+      },
+      "related_categories": [
+        "image_editing",
+        "image_generation"
+      ]
+    },
+    {
+      "id": "inpainting",
+      "label": {
+        "en": "Inpainting & Outpainting",
+        "uk": "Домальовування (Inpainting)"
+      },
+      "description": {
+        "en": "Filling masked image regions or extending canvas boundaries seamlessly.",
+        "uk": "Заповнення виділених областей або безшовне розширення меж зображення."
+      },
+      "related_categories": [
+        "image_editing"
+      ]
+    },
+    {
+      "id": "upscaling",
+      "label": {
+        "en": "Super-Resolution & Upscaling",
+        "uk": "Підвищення роздільності (Upscaling)"
+      },
+      "description": {
+        "en": "Enhancing resolution, sharpness, and fine textures of low-res images.",
+        "uk": "Збільшення роздільності, чіткості та відновлення дрібних деталей зображення."
+      },
+      "related_categories": [
+        "image_editing"
+      ]
+    },
+    {
+      "id": "text_to_video",
+      "label": {
+        "en": "Text-to-Video",
+        "uk": "Текст у відео"
+      },
+      "description": {
+        "en": "Creating short cinematic or animated videos directly from text descriptions.",
+        "uk": "Генерація відеосцен безпосередньо з текстового опису."
+      },
+      "related_categories": [
+        "video_generation"
+      ]
+    },
+    {
+      "id": "image_to_video",
+      "label": {
+        "en": "Image-to-Video",
+        "uk": "Зображення у відео"
+      },
+      "description": {
+        "en": "Animating still photos or keyframe images into smooth motion video.",
+        "uk": "Анімація статичних зображень і ключових кадрів у плавне відео."
+      },
+      "related_categories": [
+        "video_generation"
+      ]
+    },
+    {
+      "id": "tts",
+      "label": {
+        "en": "Text-to-Speech (TTS)",
+        "uk": "Озвучення тексту (TTS)"
+      },
+      "description": {
+        "en": "Synthesizing expressive spoken audio from written text.",
+        "uk": "Перетворення тексту на природне виразне мовлення."
+      },
+      "related_categories": [
+        "audio_tts"
+      ]
+    },
+    {
+      "id": "voice_cloning",
+      "label": {
+        "en": "Voice Cloning",
+        "uk": "Клонування голосу"
+      },
+      "description": {
+        "en": "Zero-shot or few-shot synthesis mimicking a reference speaker's voice.",
+        "uk": "Синтез мовлення з відтворенням тембру та інтонації за коротким зразком голосу."
+      },
+      "related_categories": [
+        "audio_tts"
+      ]
+    },
+    {
+      "id": "stt",
+      "label": {
+        "en": "Speech-to-Text (Transcription)",
+        "uk": "Транскрибація мовлення (STT)"
+      },
+      "description": {
+        "en": "Converting spoken audio streams and recordings into accurate text.",
+        "uk": "Точне перетворення аудіозаписів і живого мовлення на текст."
+      },
+      "related_categories": [
+        "audio_stt"
+      ]
+    },
+    {
+      "id": "music_generation",
+      "label": {
+        "en": "Music Generation",
+        "uk": "Генерація музики"
+      },
+      "description": {
+        "en": "Creating songs, melodies, stems, and background scores from prompts or lyrics.",
+        "uk": "Створення пісень, мелодій і фонових саундтреків за описом чи текстом пісні."
+      },
+      "related_categories": [
+        "audio_music"
+      ]
+    },
+    {
+      "id": "sound_effects",
+      "label": {
+        "en": "Sound Effects (SFX)",
+        "uk": "Звукові ефекти (SFX)"
+      },
+      "description": {
+        "en": "Generating ambient soundscapes, foley, and game or video sound effects.",
+        "uk": "Генерація фонових шумів, фолі-ефектів і звукового оформлення для відео та ігор."
+      },
+      "related_categories": [
+        "audio_music"
+      ]
+    },
+    {
+      "id": "realtime_voice",
+      "label": {
+        "en": "Realtime Voice Conversation",
+        "uk": "Голосовий чат у реальному часі"
+      },
+      "description": {
+        "en": "Live interruptible voice interaction with native audio understanding and generation.",
+        "uk": "Живе голосове спілкування з миттєвою реакцією та можливістю перебивання."
+      },
+      "related_categories": [
+        "audio_realtime"
+      ]
+    },
+    {
+      "id": "audio_classification",
+      "label": {
+        "en": "Audio Classification",
+        "uk": "Класифікація аудіо"
+      },
+      "description": {
+        "en": "Tagging audio clips by sound event, music genre, language, or speaker traits.",
+        "uk": "Розпізнавання звукових подій, жанрів, мови та характеристик диктора."
+      },
+      "related_categories": [
+        "audio_classification"
+      ]
+    },
+    {
+      "id": "embeddings",
+      "label": {
+        "en": "Vector Embeddings",
+        "uk": "Векторні ембединги"
+      },
+      "description": {
+        "en": "Encoding text, code, or images into vectors for retrieval and semantic similarity.",
+        "uk": "Кодування тексту, коду чи зображень у вектори для семантичного пошуку й RAG."
+      },
+      "related_categories": [
+        "embeddings"
+      ]
+    },
+    {
+      "id": "reranking",
+      "label": {
+        "en": "Search Reranking",
+        "uk": "Переранжування результатів"
+      },
+      "description": {
+        "en": "Re-scoring candidate passages against a query for higher retrieval precision.",
+        "uk": "Повторне оцінювання знайдених фрагментів для точнішої видачі в пошуку й RAG."
+      },
+      "related_categories": [
+        "rerank"
+      ]
+    },
+    {
+      "id": "translation",
+      "label": {
+        "en": "Translation",
+        "uk": "Переклад"
+      },
+      "description": {
+        "en": "Translating text or speech cleanly across human languages.",
+        "uk": "Переклад тексту чи мовлення між різними мовами."
+      },
+      "related_categories": [
+        "translation",
+        "llm",
+        "audio_stt"
+      ]
+    },
+    {
+      "id": "summarization",
+      "label": {
+        "en": "Summarization",
+        "uk": "Узагальнення тексту"
+      },
+      "description": {
+        "en": "Condensing long articles, transcripts, and reports into concise highlights.",
+        "uk": "Стислий виклад довгих статей, розшифровок і звітів."
+      },
+      "related_categories": [
+        "llm",
+        "ocr_document"
+      ]
+    },
+    {
+      "id": "classification",
+      "label": {
+        "en": "Text Classification",
+        "uk": "Класифікація тексту"
+      },
+      "description": {
+        "en": "Assigning fixed categories, intents, spam labels, or sentiment scores to text.",
+        "uk": "Визначення категорії, наміру, тональності чи спаму в тексті."
+      },
+      "related_categories": [
+        "classification",
+        "moderation_safety"
+      ]
+    },
+    {
+      "id": "zero_shot",
+      "label": {
+        "en": "Zero-Shot Classification",
+        "uk": "Zero-shot класифікація"
+      },
+      "description": {
+        "en": "Classifying text or images into arbitrary custom labels without fine-tuning.",
+        "uk": "Класифікація тексту або зображень за довільними мітками без донавчання."
+      },
+      "related_categories": [
+        "classification",
+        "vision_detection"
+      ]
+    },
+    {
+      "id": "object_detection",
+      "label": {
+        "en": "Object Detection",
+        "uk": "Виявлення об'єктів"
+      },
+      "description": {
+        "en": "Detecting and localizing objects with bounding boxes in images and video.",
+        "uk": "Пошук і локалізація об'єктів із координатами рамок на фото й відео."
+      },
+      "related_categories": [
+        "vision_detection"
+      ]
+    },
+    {
+      "id": "segmentation",
+      "label": {
+        "en": "Image Segmentation",
+        "uk": "Сегментація зображень"
+      },
+      "description": {
+        "en": "Generating pixel masks for objects, backgrounds, and regions of interest.",
+        "uk": "Створення точних масок для об'єктів, фону й ділянок зображення."
+      },
+      "related_categories": [
+        "vision_segmentation"
+      ]
+    },
+    {
+      "id": "depth_estimation",
+      "label": {
+        "en": "Depth Estimation",
+        "uk": "Оцінка глибини"
+      },
+      "description": {
+        "en": "Predicting per-pixel depth maps and 3D structure from single images.",
+        "uk": "Прогнозування карти глибини для кожного пікселя з одного зображення."
+      },
+      "related_categories": [
+        "vision_depth"
+      ]
+    },
+    {
+      "id": "text_to_3d",
+      "label": {
+        "en": "Text-to-3D",
+        "uk": "Текст у 3D"
+      },
+      "description": {
+        "en": "Generating 3D objects and textured meshes from text descriptions.",
+        "uk": "Створення тривимірних об'єктів і текстурованих мешів із текстового опису."
+      },
+      "related_categories": [
+        "model_3d"
+      ]
+    },
+    {
+      "id": "image_to_3d",
+      "label": {
+        "en": "Image-to-3D",
+        "uk": "Зображення у 3D"
+      },
+      "description": {
+        "en": "Reconstructing 3D meshes and multi-view assets from one or more reference images.",
+        "uk": "Реконструкція 3D-моделей із одного або кількох еталонних зображень."
+      },
+      "related_categories": [
+        "model_3d"
+      ]
+    },
+    {
+      "id": "moderation",
+      "label": {
+        "en": "Safety & Moderation",
+        "uk": "Модерація та безпека"
+      },
+      "description": {
+        "en": "Detecting harmful content, jailbreaks, PII, and policy violations.",
+        "uk": "Виявлення шкідливого контенту, джейлбрейків, персональних даних і порушень правил."
+      },
+      "related_categories": [
+        "moderation_safety"
+      ]
+    },
+    {
+      "id": "web_search",
+      "label": {
+        "en": "Web Search & Grounding",
+        "uk": "Вебпошук і перевірка фактів"
+      },
+      "description": {
+        "en": "Retrieving live web information and synthesizing cited answers.",
+        "uk": "Пошук актуальної інформації в інтернеті та формування відповідей із посиланнями."
+      },
+      "related_categories": [
+        "search_agent",
+        "llm"
+      ]
+    },
+    {
+      "id": "math",
+      "label": {
+        "en": "Mathematics & STEM",
+        "uk": "Математика та STEM"
+      },
+      "description": {
+        "en": "Symbolic algebra, competition math, theorem proving, and quantitative analysis.",
+        "uk": "Алгебра, олімпіадна математика, доведення теорем і кількісний аналіз."
+      },
+      "related_categories": [
+        "reasoning",
+        "llm"
+      ]
+    },
+    {
+      "id": "roleplay",
+      "label": {
+        "en": "Roleplay & Creative Writing",
+        "uk": "Рольові діалоги та креативне письмо"
+      },
+      "description": {
+        "en": "Character dialogue, interactive fiction, storytelling, and unconstrained creative prose.",
+        "uk": "Діалоги персонажів, інтерактивні історії та художнє письмо."
+      },
+      "related_categories": [
+        "llm"
+      ]
+    },
+    {
+      "id": "on_device_edge",
+      "label": {
+        "en": "On-Device & Edge AI",
+        "uk": "На пристрої (Edge / Mobile)"
+      },
+      "description": {
+        "en": "Compact models built to run locally on laptops, smartphones, NPUs, or in-browser.",
+        "uk": "Компактні моделі для локального запуску на ноутбуках, смартфонах, NPU або в браузері."
+      },
+      "related_categories": [
+        "llm",
+        "multimodal_vlm",
+        "audio_stt",
+        "audio_tts",
+        "embeddings"
+      ]
+    },
+    {
+      "id": "structured_output",
+      "label": {
+        "en": "Structured JSON Output",
+        "uk": "Структурований вивід (JSON)"
+      },
+      "description": {
+        "en": "Strict adherence to JSON Schema, typed extraction, and data transformation.",
+        "uk": "Точне дотримання JSON-схем, структуроване вилучення та трансформація даних."
+      },
+      "related_categories": [
+        "llm",
+        "coding",
+        "ocr_document"
+      ]
+    },
+    {
+      "id": "long_context",
+      "label": {
+        "en": "Long Context (128K+)",
+        "uk": "Довгий контекст (128K+)"
+      },
+      "description": {
+        "en": "Processing whole codebases, books, or multi-hour transcripts in one prompt.",
+        "uk": "Робота з цілими репозиторіями, книгами або багатогодинними стенограмами в одному запиті."
+      },
+      "related_categories": [
+        "llm",
+        "reasoning",
+        "coding",
+        "multimodal_vlm"
+      ]
+    },
+    {
+      "id": "video_understanding",
+      "label": {
+        "en": "Video Understanding",
+        "uk": "Розуміння відео"
+      },
+      "description": {
+        "en": "Analyzing temporal actions, events, and audio-visual context in video clips.",
+        "uk": "Аналіз подій, дій і контексту у відеороликах."
+      },
+      "related_categories": [
+        "multimodal_vlm"
+      ]
+    },
+    {
+      "id": "background_removal",
+      "label": {
+        "en": "Background Removal & Matting",
+        "uk": "Видалення фону"
+      },
+      "description": {
+        "en": "Clean foreground extraction and alpha matting for product photos and portraits.",
+        "uk": "Акуратне відокремлення об'єкта від фону для фото товарів, портретів і дизайну."
+      },
+      "related_categories": [
+        "vision_segmentation",
+        "image_editing"
+      ]
+    },
+    {
+      "id": "controlnet",
+      "label": {
+        "en": "ControlNet & Structural Conditioning",
+        "uk": "ControlNet і керування композицією"
+      },
+      "description": {
+        "en": "Guiding image generation with pose, depth, edges, or layout conditions.",
+        "uk": "Керування генерацією зображень за позою, контурами, глибиною чи композицією."
+      },
+      "related_categories": [
+        "image_editing",
+        "image_generation"
+      ]
+    },
+    {
+      "id": "speaker_diarization",
+      "label": {
+        "en": "Speaker Diarization",
+        "uk": "Розділення дикторів (діаризація)"
+      },
+      "description": {
+        "en": "Identifying who spoke when across multi-speaker recordings and calls.",
+        "uk": "Визначення, хто і коли говорить у багатоголосих записах і дзвінках."
+      },
+      "related_categories": [
+        "audio_stt",
+        "audio_classification"
+      ]
+    },
+    {
+      "id": "sentiment_analysis",
+      "label": {
+        "en": "Sentiment & Emotion Analysis",
+        "uk": "Аналіз тональності та емоцій"
+      },
+      "description": {
+        "en": "Detecting polarity, tone, and emotional stance in reviews, news, or dialogue.",
+        "uk": "Визначення тональності, настрою й емоційного забарвлення у відгуках, новинах і діалогах."
+      },
+      "related_categories": [
+        "classification",
+        "audio_classification"
+      ]
+    },
+    {
+      "id": "named_entity_recognition",
+      "label": {
+        "en": "Entity Extraction (NER)",
+        "uk": "Виділення сутностей (NER)"
+      },
+      "description": {
+        "en": "Identifying people, organizations, dates, and structured entities in text.",
+        "uk": "Виявлення імен, компаній, дат і структурованих сутностей у тексті."
+      },
+      "related_categories": [
+        "classification"
+      ]
+    }
+  ],
+  "hardware_tiers": [
+    {
+      "id": "cloud_only",
+      "order": 0,
+      "label": {
+        "en": "Cloud Only (No Local Weights)",
+        "uk": "Лише хмара (без локального запуску)"
+      },
+      "short_label": {
+        "en": "Cloud Only",
+        "uk": "Лише хмара"
+      },
+      "description": {
+        "en": "Proprietary API or web service; requires no local GPU or model download.",
+        "uk": "Пропрієтарний API або вебсервіс; локальна відеокарта не потрібна."
+      },
+      "runnable_locally": false,
+      "vram_min_gb": null,
+      "vram_max_gb": null,
+      "ram_min_gb": null,
+      "vram_range": {
+        "en": "Cloud API",
+        "uk": "Хмарний API"
+      },
+      "example_gpus": [],
+      "example_macs": [],
+      "examples": {
+        "en": "Runs remotely via API or browser on any device",
+        "uk": "Працює віддалено через API або браузер на будь-якому пристрої"
+      }
+    },
+    {
+      "id": "cpu_friendly",
+      "order": 1,
+      "label": {
+        "en": "CPU Friendly (<= 4 GB RAM/VRAM)",
+        "uk": "Будь-який ПК / CPU (<= 4 ГБ RAM/VRAM)"
+      },
+      "short_label": {
+        "en": "CPU / <= 4 GB",
+        "uk": "CPU / <= 4 ГБ"
+      },
+      "description": {
+        "en": "Lightweight models that run smoothly on standard laptop CPUs without a dedicated GPU.",
+        "uk": "Легкі моделі, які впевнено працюють на звичайному процесорі ноутбука без дискретної відеокарти."
+      },
+      "runnable_locally": true,
+      "vram_min_gb": 0,
+      "vram_max_gb": 4,
+      "ram_min_gb": 4,
+      "vram_range": {
+        "en": "<= 4 GB RAM/VRAM",
+        "uk": "<= 4 ГБ RAM/VRAM"
+      },
+      "example_gpus": [
+        "Integrated GPU / CPU only",
+        "NVIDIA GTX 1050 Ti 4GB"
+      ],
+      "example_macs": [
+        "Any Apple Silicon Mac (8 GB+)",
+        "Intel/AMD Laptop (8 GB RAM)"
+      ],
+      "examples": {
+        "en": "Standard laptop CPU, Raspberry Pi 5, or any Mac (8 GB)",
+        "uk": "Звичайний ноутбук (CPU), міні-ПК або будь-який Mac (8 ГБ)"
+      }
+    },
+    {
+      "id": "gpu_4_6gb",
+      "order": 2,
+      "label": {
+        "en": "Entry GPU (4–6 GB VRAM)",
+        "uk": "Початкова відеокарта (4–6 ГБ VRAM)"
+      },
+      "short_label": {
+        "en": "4–6 GB VRAM",
+        "uk": "4–6 ГБ VRAM"
+      },
+      "description": {
+        "en": "Fits on budget gaming laptops, entry desktop GPUs, or base 8 GB Apple Silicon Macs.",
+        "uk": "Працює на бюджетних ігрових ноутбуках, базових відеокартах або Mac із 8 ГБ пам'яті."
+      },
+      "runnable_locally": true,
+      "vram_min_gb": 4,
+      "vram_max_gb": 6,
+      "ram_min_gb": 8,
+      "vram_range": {
+        "en": "4–6 GB VRAM",
+        "uk": "4–6 ГБ VRAM"
+      },
+      "example_gpus": [
+        "NVIDIA GTX 1650 / 1660 6GB",
+        "NVIDIA RTX 2060 6GB",
+        "NVIDIA RTX 3050 / 4050 Laptop 6GB"
+      ],
+      "example_macs": [
+        "Apple M1 / M2 / M3 (8 GB)"
+      ],
+      "examples": {
+        "en": "GTX 1650 / RTX 3050 6GB / Mac 8 GB",
+        "uk": "GTX 1650 / RTX 3050 6 ГБ / Mac 8 ГБ"
+      }
+    },
+    {
+      "id": "gpu_8_12gb",
+      "order": 3,
+      "label": {
+        "en": "Mid-Range GPU (8–12 GB VRAM)",
+        "uk": "Середня відеокарта (8–12 ГБ VRAM)"
+      },
+      "short_label": {
+        "en": "8–12 GB VRAM",
+        "uk": "8–12 ГБ VRAM"
+      },
+      "description": {
+        "en": "Ideal for 7B–14B quantized LLMs, SDXL/Flux quantized image models, and mainstream GPUs.",
+        "uk": "Оптимально для квантованих LLM на 7B–14B, дифузійних моделей і популярних ігрових відеокарт."
+      },
+      "runnable_locally": true,
+      "vram_min_gb": 8,
+      "vram_max_gb": 12,
+      "ram_min_gb": 16,
+      "vram_range": {
+        "en": "8–12 GB VRAM",
+        "uk": "8–12 ГБ VRAM"
+      },
+      "example_gpus": [
+        "NVIDIA RTX 3060 12GB",
+        "NVIDIA RTX 4060 8GB",
+        "NVIDIA RTX 4070 12GB",
+        "AMD RX 6700 XT / 7700 XT"
+      ],
+      "example_macs": [
+        "Apple M1 / M2 / M3 / M4 (16 GB)"
+      ],
+      "examples": {
+        "en": "RTX 3060 12GB / RTX 4060 / RTX 4070 / Mac 16 GB",
+        "uk": "RTX 3060 12 ГБ / RTX 4060 / RTX 4070 / Mac 16 ГБ"
+      }
+    },
+    {
+      "id": "gpu_16gb",
+      "order": 4,
+      "label": {
+        "en": "High-End GPU (16 GB VRAM)",
+        "uk": "Потужна відеокарта (16 ГБ VRAM)"
+      },
+      "short_label": {
+        "en": "16 GB VRAM",
+        "uk": "16 ГБ VRAM"
+      },
+      "description": {
+        "en": "Handles 14B–27B Q4 models, Flux Dev/Kontext, and fast local video or VLM inference.",
+        "uk": "Тягне моделі 14B–27B (Q4), Flux, швидкі мультимодальні моделі та локальну генерацію відео."
+      },
+      "runnable_locally": true,
+      "vram_min_gb": 12,
+      "vram_max_gb": 16,
+      "ram_min_gb": 24,
+      "vram_range": {
+        "en": "16 GB VRAM",
+        "uk": "16 ГБ VRAM"
+      },
+      "example_gpus": [
+        "NVIDIA RTX 4060 Ti 16GB",
+        "NVIDIA RTX 4070 Ti Super 16GB",
+        "NVIDIA RTX 4080 / 5070 Ti / 5080 16GB",
+        "AMD RX 7800 XT / 9070 XT 16GB"
+      ],
+      "example_macs": [
+        "Apple M3 / M4 Pro (24 GB)"
+      ],
+      "examples": {
+        "en": "RTX 4060 Ti 16GB / RTX 4080 / RTX 5080 / Mac 24 GB",
+        "uk": "RTX 4060 Ti 16 ГБ / RTX 4080 / RTX 5080 / Mac 24 ГБ"
+      }
+    },
+    {
+      "id": "gpu_24gb",
+      "order": 5,
+      "label": {
+        "en": "Enthusiast GPU (24 GB VRAM)",
+        "uk": "Ентузіастська відеокарта (24 ГБ VRAM)"
+      },
+      "short_label": {
+        "en": "24 GB VRAM",
+        "uk": "24 ГБ VRAM"
+      },
+      "description": {
+        "en": "Runs 30B–35B Q4 models, full-precision diffusion pipelines, and heavier local video models.",
+        "uk": "Запускає моделі 30B–35B (Q4), повноцінні дифузійні пайплайни та важчі локальні відеомоделі."
+      },
+      "runnable_locally": true,
+      "vram_min_gb": 16,
+      "vram_max_gb": 24,
+      "ram_min_gb": 32,
+      "vram_range": {
+        "en": "24 GB VRAM",
+        "uk": "24 ГБ VRAM"
+      },
+      "example_gpus": [
+        "NVIDIA RTX 3090 24GB",
+        "NVIDIA RTX 4090 24GB",
+        "NVIDIA L4 24GB",
+        "AMD RX 7900 XTX 24GB"
+      ],
+      "example_macs": [
+        "Apple M1 / M2 / M3 / M4 Max (32–36 GB)"
+      ],
+      "examples": {
+        "en": "RTX 3090 / RTX 4090 24GB / RX 7900 XTX / Mac 32 GB",
+        "uk": "RTX 3090 / RTX 4090 24 ГБ / RX 7900 XTX / Mac 32 ГБ"
+      }
+    },
+    {
+      "id": "gpu_32_48gb",
+      "order": 6,
+      "label": {
+        "en": "Workstation GPU (32–48 GB VRAM)",
+        "uk": "Робоча станція (32–48 ГБ VRAM)"
+      },
+      "short_label": {
+        "en": "32–48 GB VRAM",
+        "uk": "32–48 ГБ VRAM"
+      },
+      "description": {
+        "en": "Built for 70B Q4 models, large MoE models with partial offload, and pro video generation.",
+        "uk": "Для 70B-моделей (Q4), великих MoE-архітектур і професійної локальної генерації відео."
+      },
+      "runnable_locally": true,
+      "vram_min_gb": 24,
+      "vram_max_gb": 48,
+      "ram_min_gb": 64,
+      "vram_range": {
+        "en": "32–48 GB VRAM",
+        "uk": "32–48 ГБ VRAM"
+      },
+      "example_gpus": [
+        "NVIDIA RTX 5090 32GB",
+        "NVIDIA RTX A6000 / Ada 48GB",
+        "NVIDIA L40S 48GB",
+        "Dual RTX 3090 / 4090 (48GB)"
+      ],
+      "example_macs": [
+        "Apple M2 / M3 / M4 Max or Ultra (64 GB)"
+      ],
+      "examples": {
+        "en": "RTX 5090 32GB / A6000 48GB / Dual 3090 / Mac 64 GB",
+        "uk": "RTX 5090 32 ГБ / A6000 48 ГБ / 2x RTX 3090 / Mac 64 ГБ"
+      }
+    },
+    {
+      "id": "server_80gb_plus",
+      "order": 7,
+      "label": {
+        "en": "Server / Multi-GPU (80+ GB VRAM)",
+        "uk": "Сервер / Multi-GPU (80+ ГБ VRAM)"
+      },
+      "short_label": {
+        "en": "80+ GB VRAM",
+        "uk": "80+ ГБ VRAM"
+      },
+      "description": {
+        "en": "Frontier open-weight models (100B–670B+) requiring data-center GPUs or high-memory Mac Studio.",
+        "uk": "Флагманські відкриті моделі (100B–670B+), що потребують серверних GPU або Mac Studio на 128–512 ГБ."
+      },
+      "runnable_locally": true,
+      "vram_min_gb": 48,
+      "vram_max_gb": null,
+      "ram_min_gb": 128,
+      "vram_range": {
+        "en": "80+ GB VRAM / 128+ GB Unified",
+        "uk": "80+ ГБ VRAM / 128+ ГБ Unified"
+      },
+      "example_gpus": [
+        "NVIDIA A100 80GB",
+        "NVIDIA H100 / H200 / B200",
+        "NVIDIA RTX PRO 6000 96GB",
+        "Multi-GPU Cluster (2x–8x 80GB)"
+      ],
+      "example_macs": [
+        "Apple Mac Studio M2 / M3 / M4 Ultra (128–512 GB)"
+      ],
+      "examples": {
+        "en": "A100 / H100 / H200 80GB+ / Mac Studio 128 GB+",
+        "uk": "A100 / H100 / H200 80 ГБ+ / Mac Studio 128 ГБ+"
+      }
+    }
+  ],
+  "deployment_modes": [
+    {
+      "id": "cloud",
+      "label": {
+        "en": "Cloud Only",
+        "uk": "Хмарна (Cloud)"
+      },
+      "description": {
+        "en": "Hosted API or web product with closed weights.",
+        "uk": "Закриті ваги — доступ лише через хмарний API або вебзастосунок."
+      },
+      "icon_hint": "cloud"
+    },
+    {
+      "id": "local",
+      "label": {
+        "en": "Local Open-Weights",
+        "uk": "Локальна (Open-Weights)"
+      },
+      "description": {
+        "en": "Downloadable weights designed to run privately on your own hardware.",
+        "uk": "Відкриті ваги для приватного запуску на власному ПК або сервері."
+      },
+      "icon_hint": "hard-drive"
+    },
+    {
+      "id": "hybrid",
+      "label": {
+        "en": "Hybrid (Cloud + Local / Edge)",
+        "uk": "Гібридна (Хмара + Локально / Edge)"
+      },
+      "description": {
+        "en": "Available both via managed cloud APIs and as local open-weight or on-device distributions.",
+        "uk": "Доступна одночасно через хмарний API та локально (відкриті ваги або запуск на пристрої)."
+      },
+      "icon_hint": "git-merge"
+    }
+  ],
+  "availability_flags": [
+    {
+      "id": "cloud_api",
+      "label": {
+        "en": "Cloud API",
+        "uk": "Хмарний API"
+      },
+      "description": {
+        "en": "Callable via hosted REST or SDK API endpoints.",
+        "uk": "Доступна для інтеграції через хмарний API або SDK."
+      }
+    },
+    {
+      "id": "local_weights",
+      "label": {
+        "en": "Downloadable Weights",
+        "uk": "Завантаження ваг"
+      },
+      "description": {
+        "en": "Model weights can be downloaded (Hugging Face, Ollama, GGUF, MLX, ONNX).",
+        "uk": "Ваги моделі можна завантажити (Hugging Face, Ollama, GGUF, MLX, ONNX)."
+      }
+    },
+    {
+      "id": "web_app",
+      "label": {
+        "en": "Consumer Web App",
+        "uk": "Вебзастосунок"
+      },
+      "description": {
+        "en": "Accessible directly via an official web studio or chat interface.",
+        "uk": "Доступна напряму через офіційний вебзастосунок або студію."
+      }
+    },
+    {
+      "id": "on_device_edge",
+      "label": {
+        "en": "On-Device / Edge NPU",
+        "uk": "На пристрої (Edge / NPU)"
+      },
+      "description": {
+        "en": "Runs natively on mobile, desktop NPU, or browser runtime (CoreML, LiteRT, ONNX, WebGPU).",
+        "uk": "Працює локально на смартфоні, NPU ноутбука або в браузері."
+      }
+    }
+  ],
+  "pricing_tiers": [
+    {
+      "id": "local_free",
+      "order": 0,
+      "label": {
+        "en": "Local Free (Open-Weights)",
+        "uk": "Безплатно локально"
+      },
+      "description": {
+        "en": "Zero per-request API cost when self-hosted on your own hardware.",
+        "uk": "Жодної оплати за запити під час запуску на власному залізі."
+      },
+      "price_hint": {
+        "en": "$0 (self-hosted)",
+        "uk": "$0 (власне залізо)"
+      }
+    },
+    {
+      "id": "free",
+      "order": 1,
+      "label": {
+        "en": "Free Cloud Tier",
+        "uk": "Безплатно у хмарі"
+      },
+      "description": {
+        "en": "Free API endpoint or free public access tier.",
+        "uk": "Доступний безплатний хмарний API або відкритий тариф."
+      },
+      "price_hint": {
+        "en": "$0 API",
+        "uk": "$0 API"
+      }
+    },
+    {
+      "id": "ultra_cheap",
+      "order": 2,
+      "label": {
+        "en": "Ultra-Cheap",
+        "uk": "Наддешевий"
+      },
+      "description": {
+        "en": "High-volume economy API pricing (typically under $0.25 / 1M blended tokens).",
+        "uk": "Мінімальна ціна для великих обсягів (зазвичай до $0.25 за 1M токенів)."
+      },
+      "price_hint": {
+        "en": "< $0.25 / 1M",
+        "uk": "< $0.25 / 1M"
+      }
+    },
+    {
+      "id": "budget",
+      "order": 3,
+      "label": {
+        "en": "Budget",
+        "uk": "Бюджетний"
+      },
+      "description": {
+        "en": "Cost-efficient everyday models ($0.25–$1.50 / 1M tokens or low per-asset cost).",
+        "uk": "Вигідні щоденні моделі ($0.25–$1.50 за 1M токенів або низька ціна за генерацію)."
+      },
+      "price_hint": {
+        "en": "$0.25–$1.50 / 1M",
+        "uk": "$0.25–$1.50 / 1M"
+      }
+    },
+    {
+      "id": "mid",
+      "order": 4,
+      "label": {
+        "en": "Mid-Tier",
+        "uk": "Середній"
+      },
+      "description": {
+        "en": "Balanced flagship-class pricing ($1.50–$6.00 / 1M tokens or standard media rates).",
+        "uk": "Збалансований сегмент ($1.50–$6.00 за 1M токенів або стандартна ціна медіа)."
+      },
+      "price_hint": {
+        "en": "$1.50–$6 / 1M",
+        "uk": "$1.50–$6 / 1M"
+      }
+    },
+    {
+      "id": "premium",
+      "order": 5,
+      "label": {
+        "en": "Premium / Frontier",
+        "uk": "Преміум / Флагман"
+      },
+      "description": {
+        "en": "Top-tier frontier reasoning, flagship LLM, or cinema-grade video generation pricing.",
+        "uk": "Топові моделі міркувань, флагманські LLM або кінематографічна генерація відео."
+      },
+      "price_hint": {
+        "en": "$6+ / 1M",
+        "uk": "$6+ / 1M"
+      }
+    },
+    {
+      "id": "subscription",
+      "order": 6,
+      "label": {
+        "en": "Subscription Plan",
+        "uk": "За підпискою"
+      },
+      "description": {
+        "en": "Accessed primarily via monthly consumer or pro subscription plans.",
+        "uk": "Доступ переважно за щомісячною підпискою у вебсервісі."
+      },
+      "price_hint": {
+        "en": "Monthly plan",
+        "uk": "Місячний план"
+      }
+    },
+    {
+      "id": "unknown",
+      "order": 7,
+      "label": {
+        "en": "Price Unlisted",
+        "uk": "Ціна не вказана"
+      },
+      "description": {
+        "en": "Enterprise custom pricing or not yet published in tracked registries.",
+        "uk": "Корпоративний тариф за запитом або ціна ще не опублікована."
+      },
+      "price_hint": {
+        "en": "Custom / N/A",
+        "uk": "За запитом"
+      }
+    }
+  ],
+  "billing_types": [
+    {
+      "id": "per_token",
+      "label": {
+        "en": "Per Token (1M tokens)",
+        "uk": "За токени (за 1M токенів)"
+      },
+      "unit": {
+        "en": "/ 1M tokens",
+        "uk": "/ 1M токенів"
+      }
+    },
+    {
+      "id": "per_image",
+      "label": {
+        "en": "Per Image",
+        "uk": "За зображення"
+      },
+      "unit": {
+        "en": "/ image",
+        "uk": "/ зображення"
+      }
+    },
+    {
+      "id": "per_second",
+      "label": {
+        "en": "Per Video/Audio Second",
+        "uk": "За секунду відео/аудіо"
+      },
+      "unit": {
+        "en": "/ sec",
+        "uk": "/ сек"
+      }
+    },
+    {
+      "id": "per_minute",
+      "label": {
+        "en": "Per Audio Minute",
+        "uk": "За хвилину аудіо"
+      },
+      "unit": {
+        "en": "/ min",
+        "uk": "/ хв"
+      }
+    },
+    {
+      "id": "per_char",
+      "label": {
+        "en": "Per Character (1M chars)",
+        "uk": "За символи (за 1M символів)"
+      },
+      "unit": {
+        "en": "/ 1M chars",
+        "uk": "/ 1M символів"
+      }
+    },
+    {
+      "id": "per_page",
+      "label": {
+        "en": "Per Document Page",
+        "uk": "За сторінку документа"
+      },
+      "unit": {
+        "en": "/ page",
+        "uk": "/ стор."
+      }
+    },
+    {
+      "id": "per_query",
+      "label": {
+        "en": "Per Search/Rerank Query",
+        "uk": "За пошуковий запит (1K)"
+      },
+      "unit": {
+        "en": "/ 1K queries",
+        "uk": "/ 1K запитів"
+      }
+    },
+    {
+      "id": "subscription",
+      "label": {
+        "en": "Monthly Subscription",
+        "uk": "Щомісячна підписка"
+      },
+      "unit": {
+        "en": "/ month",
+        "uk": "/ міс."
+      }
+    },
+    {
+      "id": "free",
+      "label": {
+        "en": "Free API",
+        "uk": "Безплатний API"
+      },
+      "unit": {
+        "en": "free",
+        "uk": "безплатно"
+      }
+    },
+    {
+      "id": "local_free",
+      "label": {
+        "en": "Free Local Weights",
+        "uk": "Безплатні локальні ваги"
+      },
+      "unit": {
+        "en": "local",
+        "uk": "локально"
+      }
+    },
+    {
+      "id": "unknown",
+      "label": {
+        "en": "Unknown / Custom",
+        "uk": "Не вказано / Індивідуально"
+      },
+      "unit": {
+        "en": "N/A",
+        "uk": "н/д"
+      }
+    }
+  ],
+  "license_groups": [
+    {
+      "id": "permissive_oss",
+      "label": {
+        "en": "Permissive Open Source",
+        "uk": "Вільна Open Source (Apache / MIT)"
+      },
+      "description": {
+        "en": "OSI-approved permissive licenses allowing unrestricted commercial use and modification.",
+        "uk": "Вільні ліцензії (Apache-2.0, MIT, BSD), що дозволяють комерційне використання без обмежень."
+      },
+      "commercial_friendly": true,
+      "examples": [
+        "Apache-2.0",
+        "MIT",
+        "BSD-3-Clause",
+        "ISC"
+      ]
+    },
+    {
+      "id": "copyleft_oss",
+      "label": {
+        "en": "Copyleft Open Source",
+        "uk": "Copyleft Open Source (GPL / AGPL)"
+      },
+      "description": {
+        "en": "Open-source licenses requiring derivative distributions to keep the same license terms.",
+        "uk": "Відкриті ліцензії з вимогою поширювати похідні проєкти на тих самих умовах."
+      },
+      "commercial_friendly": true,
+      "examples": [
+        "GPL-3.0",
+        "AGPL-3.0",
+        "LGPL-3.0",
+        "MPL-2.0",
+        "CC-BY-SA-4.0"
+      ]
+    },
+    {
+      "id": "custom_open_weight",
+      "label": {
+        "en": "Custom Open-Weight License",
+        "uk": "Спеціальна ліцензія відкритих ваг"
+      },
+      "description": {
+        "en": "Downloadable weights with vendor-specific commercial thresholds or acceptable-use terms.",
+        "uk": "Відкриті ваги з умовами розробника (наприклад, ліміти MAU або вимоги атрибуції)."
+      },
+      "commercial_friendly": true,
+      "examples": [
+        "Llama-3.1",
+        "Llama-4",
+        "Gemma",
+        "Qwen-License",
+        "Stability-Community",
+        "OpenRAIL++"
+      ]
+    },
+    {
+      "id": "non_commercial",
+      "label": {
+        "en": "Non-Commercial / Research Only",
+        "uk": "Лише для досліджень / Некомерційна"
+      },
+      "description": {
+        "en": "Weights available for research or personal testing; commercial use requires a separate license.",
+        "uk": "Дозволено для досліджень і тестів; для комерційного використання потрібна окрема ліцензія."
+      },
+      "commercial_friendly": false,
+      "examples": [
+        "CC-BY-NC-4.0",
+        "FLUX.1-dev-Non-Commercial",
+        "Research-Only"
+      ]
+    },
+    {
+      "id": "proprietary",
+      "label": {
+        "en": "Proprietary / Closed Weights",
+        "uk": "Пропрієтарна (закриті ваги)"
+      },
+      "description": {
+        "en": "Commercial closed-source models governed by provider terms of service.",
+        "uk": "Закриті комерційні моделі, доступні за умовами використання постачальника."
+      },
+      "commercial_friendly": true,
+      "examples": [
+        "Proprietary"
+      ]
+    },
+    {
+      "id": "unknown",
+      "label": {
+        "en": "License Unspecified",
+        "uk": "Ліцензія не вказана"
+      },
+      "description": {
+        "en": "No structured license metadata was declared on the source repository.",
+        "uk": "У вихідному репозиторії не зазначено структурованої ліцензії."
+      },
+      "commercial_friendly": null,
+      "examples": [
+        "Unknown"
+      ]
+    }
+  ],
+  "modalities": [
+    {
+      "id": "text",
+      "label": {
+        "en": "Text",
+        "uk": "Текст"
+      },
+      "description": {
+        "en": "Natural language text prompts, documents, or completions.",
+        "uk": "Текстові запити, документи та відповіді природною мовою."
+      },
+      "icon_hint": "type"
+    },
+    {
+      "id": "image",
+      "label": {
+        "en": "Image",
+        "uk": "Зображення"
+      },
+      "description": {
+        "en": "Raster photos, illustrations, screenshots, or generated images.",
+        "uk": "Фото, ілюстрації, скриншоти або згенеровані зображення."
+      },
+      "icon_hint": "image"
+    },
+    {
+      "id": "audio",
+      "label": {
+        "en": "Audio",
+        "uk": "Аудіо"
+      },
+      "description": {
+        "en": "Spoken voice, music tracks, or sound effects.",
+        "uk": "Мовлення, музика та звукові ефекти."
+      },
+      "icon_hint": "volume-2"
+    },
+    {
+      "id": "video",
+      "label": {
+        "en": "Video",
+        "uk": "Відео"
+      },
+      "description": {
+        "en": "Moving image sequences and video streams.",
+        "uk": "Відеокліпи та послідовності кадрів."
+      },
+      "icon_hint": "film"
+    },
+    {
+      "id": "file",
+      "label": {
+        "en": "Files / PDF",
+        "uk": "Файли / PDF"
+      },
+      "description": {
+        "en": "Structured attachments such as PDFs, spreadsheets, or office documents.",
+        "uk": "Вкладені файли: PDF, таблиці та офісні документи."
+      },
+      "icon_hint": "file-text"
+    },
+    {
+      "id": "3d",
+      "label": {
+        "en": "3D Mesh / Scene",
+        "uk": "3D-модель / сцена"
+      },
+      "description": {
+        "en": "3D geometry, textured meshes, point clouds, or Gaussian splats.",
+        "uk": "Тривимірна геометрія, текстуровані меші або хмари точок."
+      },
+      "icon_hint": "box"
+    },
+    {
+      "id": "embedding",
+      "label": {
+        "en": "Embedding Vector",
+        "uk": "Вектор ембедингу"
+      },
+      "description": {
+        "en": "Numeric vector representations for search and retrieval.",
+        "uk": "Числові вектори для пошуку та семантичного порівняння."
+      },
+      "icon_hint": "binary"
+    },
+    {
+      "id": "code",
+      "label": {
+        "en": "Source Code",
+        "uk": "Програмний код"
+      },
+      "description": {
+        "en": "Programming languages, diffs, scripts, and repository patches.",
+        "uk": "Вихідний код, патчі, скрипти та файли репозиторіїв."
+      },
+      "icon_hint": "code"
+    },
+    {
+      "id": "depth",
+      "label": {
+        "en": "Depth Map",
+        "uk": "Карта глибини"
+      },
+      "description": {
+        "en": "Per-pixel distance and 3D depth estimations.",
+        "uk": "Попіксельна карта відстаней та глибини сцени."
+      },
+      "icon_hint": "layers-3"
+    },
+    {
+      "id": "mask",
+      "label": {
+        "en": "Segmentation Mask",
+        "uk": "Маска сегментації"
+      },
+      "description": {
+        "en": "Binary or multi-class pixel masks and alpha mattes.",
+        "uk": "Попіксельні маски об'єктів і альфа-канали."
+      },
+      "icon_hint": "scissors"
+    },
+    {
+      "id": "bbox",
+      "label": {
+        "en": "Bounding Boxes",
+        "uk": "Рамки об'єктів (BBox)"
+      },
+      "description": {
+        "en": "2D or 3D object detection coordinates.",
+        "uk": "Координати виявлених об'єктів на зображенні."
+      },
+      "icon_hint": "square-dashed"
+    },
+    {
+      "id": "label",
+      "label": {
+        "en": "Class Labels / Scores",
+        "uk": "Мітки / Оцінки"
+      },
+      "description": {
+        "en": "Classification labels, confidence probabilities, or rerank scores.",
+        "uk": "Категорії класифікації, ймовірності або оцінки релевантності."
+      },
+      "icon_hint": "tag"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "reasoning",
+      "label": {
+        "en": "Extended Reasoning",
+        "uk": "Розширені міркування"
+      },
+      "description": {
+        "en": "Supports explicit thinking or chain-of-thought reasoning tokens.",
+        "uk": "Підтримує покрокове мислення та токени міркувань."
+      }
+    },
+    {
+      "id": "tool_use",
+      "label": {
+        "en": "Tool / Function Calling",
+        "uk": "Виклик інструментів"
+      },
+      "description": {
+        "en": "Can invoke external tools, APIs, and function schemas.",
+        "uk": "Вміє викликати зовнішні функції, API та MCP-інструменти."
+      }
+    },
+    {
+      "id": "structured_output",
+      "label": {
+        "en": "Structured JSON",
+        "uk": "Структурований JSON"
+      },
+      "description": {
+        "en": "Supports schema-constrained JSON output mode.",
+        "uk": "Підтримує гарантований вивід за JSON-схемою."
+      }
+    },
+    {
+      "id": "vision",
+      "label": {
+        "en": "Vision Input",
+        "uk": "Вхідні зображення"
+      },
+      "description": {
+        "en": "Accepts images or screenshots as input.",
+        "uk": "Приймає зображення та скриншоти на вхід."
+      }
+    },
+    {
+      "id": "audio_in",
+      "label": {
+        "en": "Audio Input",
+        "uk": "Вхідне аудіо"
+      },
+      "description": {
+        "en": "Processes spoken audio or sound files as input.",
+        "uk": "Обробляє голосові записи або аудіофайли на вхід."
+      }
+    },
+    {
+      "id": "audio_out",
+      "label": {
+        "en": "Audio Output",
+        "uk": "Вихідне аудіо"
+      },
+      "description": {
+        "en": "Generates speech, music, or audio natively.",
+        "uk": "Генерує голос, музику або звукові ефекти."
+      }
+    },
+    {
+      "id": "video_in",
+      "label": {
+        "en": "Video Input",
+        "uk": "Вхідне відео"
+      },
+      "description": {
+        "en": "Understands video clips as input.",
+        "uk": "Розуміє та аналізує вхідні відеокліпи."
+      }
+    },
+    {
+      "id": "video_out",
+      "label": {
+        "en": "Video Output",
+        "uk": "Вихідне відео"
+      },
+      "description": {
+        "en": "Synthesizes video clips as output.",
+        "uk": "Генерує відеоролики на виході."
+      }
+    },
+    {
+      "id": "web_search",
+      "label": {
+        "en": "Built-in Web Search",
+        "uk": "Вбудований вебпошук"
+      },
+      "description": {
+        "en": "Includes native live web search grounding.",
+        "uk": "Має вбудований доступ до актуального вебпошуку."
+      }
+    },
+    {
+      "id": "fine_tunable",
+      "label": {
+        "en": "Fine-Tunable",
+        "uk": "Можна донавчати"
+      },
+      "description": {
+        "en": "Supports LoRA, full fine-tuning, or hosted fine-tuning APIs.",
+        "uk": "Підтримує LoRA, повне донавчання або хмарний fine-tuning."
+      }
+    }
+  ],
+  "flags": [
+    {
+      "id": "is_deprecated",
+      "label": {
+        "en": "Deprecated / Legacy",
+        "uk": "Застаріла модель"
+      },
+      "description": {
+        "en": "Scheduled for shutdown or superseded by newer versions.",
+        "uk": "Запланована до вимкнення або замінена новішою версією."
+      }
+    },
+    {
+      "id": "is_uncensored",
+      "label": {
+        "en": "Uncensored / Abliterated",
+        "uk": "Без цензури (Uncensored)"
+      },
+      "description": {
+        "en": "Community fine-tune or abliterated model with refusal filters removed.",
+        "uk": "Версія без обмежень відмов (uncensored / abliterated)."
+      }
+    },
+    {
+      "id": "requires_access_approval",
+      "label": {
+        "en": "Gated Access",
+        "uk": "Потрібен запит доступу"
+      },
+      "description": {
+        "en": "Requires accepting license terms or requesting access on Hugging Face.",
+        "uk": "Потрібно прийняти умови ліцензії на Hugging Face перед завантаженням."
+      }
+    },
+    {
+      "id": "is_repack",
+      "label": {
+        "en": "Community Quant / Repack",
+        "uk": "Квантований репак спільноти"
+      },
+      "description": {
+        "en": "Standalone quantized or converted distribution (GGUF, MLX, ONNX).",
+        "uk": "Окрема квантована або конвертована збірка (GGUF, MLX, ONNX)."
+      }
+    }
+  ],
+  "provider_types": [
+    {
+      "id": "company",
+      "label": {
+        "en": "AI Company",
+        "uk": "AI-компанія"
+      },
+      "description": {
+        "en": "Commercial technology company building frontier or specialized AI models.",
+        "uk": "Комерційна технологічна компанія, що створює ШІ-моделі."
+      }
+    },
+    {
+      "id": "lab",
+      "label": {
+        "en": "Research Lab / University",
+        "uk": "Дослідницька лабораторія / Університет"
+      },
+      "description": {
+        "en": "Academic institute, non-profit, or dedicated AI research laboratory.",
+        "uk": "Академічний інститут, університет або науково-дослідна лабораторія."
+      }
+    },
+    {
+      "id": "open_source_org",
+      "label": {
+        "en": "Open-Source Organization",
+        "uk": "Open-Source організація"
+      },
+      "description": {
+        "en": "Open-science collective or organization releasing open-weight models and tooling.",
+        "uk": "Відкрита спільнота чи організація, що випускає open-source моделі та інструменти."
+      }
+    },
+    {
+      "id": "cloud_host",
+      "label": {
+        "en": "Cloud & Inference Platform",
+        "uk": "Хмарна платформа інференсу"
+      },
+      "description": {
+        "en": "Cloud infrastructure or inference provider hosting and serving AI models.",
+        "uk": "Хмарна платформа або провайдер швидкого інференсу моделей."
+      }
+    },
+    {
+      "id": "community",
+      "label": {
+        "en": "Independent / Community Creator",
+        "uk": "Незалежний автор / Спільнота"
+      },
+      "description": {
+        "en": "Independent researchers, fine-tuners, and open-source community contributors.",
+        "uk": "Незалежні дослідники та автори відкритих моделей спільноти."
+      }
+    }
+  ],
+  "sort_options": [
+    {
+      "id": "downloads_desc",
+      "field": "hf_downloads",
+      "direction": "desc",
+      "nulls": "last",
+      "label": {
+        "en": "Most Popular (Downloads)",
+        "uk": "Найпопулярніші (завантаження)"
+      }
+    },
+    {
+      "id": "newest",
+      "field": "release_date",
+      "direction": "desc",
+      "nulls": "last",
+      "label": {
+        "en": "Newest First",
+        "uk": "Спочатку найновіші"
+      }
+    },
+    {
+      "id": "price_asc",
+      "field": "sort_price_usd",
+      "direction": "asc",
+      "nulls": "last",
+      "label": {
+        "en": "Price: Low to High",
+        "uk": "Ціна: від дешевших"
+      }
+    },
+    {
+      "id": "price_desc",
+      "field": "sort_price_usd",
+      "direction": "desc",
+      "nulls": "last",
+      "label": {
+        "en": "Price: High to Low",
+        "uk": "Ціна: від дорожчих"
+      }
+    },
+    {
+      "id": "vram_asc",
+      "field": "min_vram_gb",
+      "direction": "asc",
+      "nulls": "last",
+      "label": {
+        "en": "Lowest VRAM Required",
+        "uk": "Мінімальні вимоги VRAM"
+      }
+    },
+    {
+      "id": "context_desc",
+      "field": "context_length",
+      "direction": "desc",
+      "nulls": "last",
+      "label": {
+        "en": "Largest Context Window",
+        "uk": "Найбільший контекст"
+      }
+    },
+    {
+      "id": "params_desc",
+      "field": "params_total_b",
+      "direction": "desc",
+      "nulls": "last",
+      "label": {
+        "en": "Most Parameters (B)",
+        "uk": "Найбільше параметрів (B)"
+      }
+    },
+    {
+      "id": "name_asc",
+      "field": "name",
+      "direction": "asc",
+      "nulls": "last",
+      "label": {
+        "en": "Name (A–Z)",
+        "uk": "За назвою (А–Я / A–Z)"
+      }
+    }
+  ]
+}

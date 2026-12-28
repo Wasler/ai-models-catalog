@@ -1,0 +1,1489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-models-catalog.github.io/schema/model.schema.json",
+  "title": "AI Models Catalog Model Schema",
+  "description": "JSON Schema (Draft 2020-12) covering both the full catalog model object (data/catalog.full.json, data/by-category/*.json, data/by-provider/*.json) and the compact index model item (data/catalog.index.json).",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/FullModel"
+    },
+    {
+      "$ref": "#/$defs/IndexModel"
+    }
+  ],
+  "$defs": {
+    "PrimaryCategory": {
+      "type": "string",
+      "description": "One of the 23 canonical AI model categories.",
+      "enum": [
+        "llm",
+        "reasoning",
+        "coding",
+        "multimodal_vlm",
+        "image_generation",
+        "image_editing",
+        "video_generation",
+        "audio_tts",
+        "audio_stt",
+        "audio_music",
+        "audio_realtime",
+        "audio_classification",
+        "embeddings",
+        "rerank",
+        "translation",
+        "ocr_document",
+        "classification",
+        "vision_detection",
+        "vision_segmentation",
+        "vision_depth",
+        "model_3d",
+        "moderation_safety",
+        "search_agent"
+      ]
+    },
+    "DeploymentMode": {
+      "type": "string",
+      "description": "How the model can be deployed and accessed.",
+      "enum": [
+        "cloud",
+        "local",
+        "hybrid"
+      ]
+    },
+    "HardwareTier": {
+      "type": "string",
+      "description": "Approximate local hardware requirement tier.",
+      "enum": [
+        "cloud_only",
+        "cpu_friendly",
+        "gpu_4_6gb",
+        "gpu_8_12gb",
+        "gpu_16gb",
+        "gpu_24gb",
+        "gpu_32_48gb",
+        "server_80gb_plus"
+      ]
+    },
+    "BillingType": {
+      "type": "string",
+      "description": "Primary billing unit for the model.",
+      "enum": [
+        "per_token",
+        "per_image",
+        "per_second",
+        "per_minute",
+        "per_char",
+        "per_page",
+        "per_query",
+        "subscription",
+        "free",
+        "local_free",
+        "unknown"
+      ]
+    },
+    "PricingTier": {
+      "type": "string",
+      "description": "Normalized pricing tier bucket for filtering.",
+      "enum": [
+        "local_free",
+        "free",
+        "ultra_cheap",
+        "budget",
+        "mid",
+        "premium",
+        "subscription",
+        "unknown"
+      ]
+    },
+    "LicenseGroup": {
+      "type": "string",
+      "description": "High-level license category.",
+      "enum": [
+        "permissive_oss",
+        "copyleft_oss",
+        "custom_open_weight",
+        "non_commercial",
+        "proprietary",
+        "unknown"
+      ]
+    },
+    "Modality": {
+      "type": "string",
+      "description": "Supported input or output data modality.",
+      "enum": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "file",
+        "3d",
+        "embedding",
+        "code",
+        "depth",
+        "mask",
+        "bbox",
+        "label"
+      ]
+    },
+    "ProviderType": {
+      "type": "string",
+      "description": "Classification of the model creator organization.",
+      "enum": [
+        "company",
+        "lab",
+        "open_source_org",
+        "cloud_host",
+        "community"
+      ]
+    },
+    "BilingualText": {
+      "type": "object",
+      "description": "Localized text in English and Ukrainian.",
+      "required": [
+        "en",
+        "uk"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uk": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "NullableBilingualText": {
+      "type": "object",
+      "description": "Localized text in English and Ukrainian where values may be null when unavailable.",
+      "required": [
+        "en",
+        "uk"
+      ],
+      "properties": {
+        "en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uk": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "LogoRef": {
+      "type": "object",
+      "description": "Verified SVG icon reference with CDN and repo-relative local paths plus dark-mode metadata.",
+      "required": [
+        "local_mono",
+        "local_color",
+        "monochrome_dark",
+        "has_color_variant"
+      ],
+      "properties": {
+        "icon_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cdn_mono": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "cdn_color": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "local_mono": {
+          "type": "string",
+          "pattern": "^icons/(providers|models)/[a-zA-Z0-9._-]+\\.svg$"
+        },
+        "local_color": {
+          "type": "string",
+          "pattern": "^icons/(providers|models)/[a-zA-Z0-9._-]+\\.svg$"
+        },
+        "monochrome_dark": {
+          "type": "boolean",
+          "description": "True when the mono SVG is dark single-tone and should be inverted in dark themes."
+        },
+        "has_color_variant": {
+          "type": "boolean"
+        },
+        "accent_color": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "inherits_provider_logo": {
+          "type": "boolean",
+          "description": "True when the model logo inherits its parent company/provider logo."
+        }
+      },
+      "additionalProperties": true
+    },
+    "CompanyRef": {
+      "type": "object",
+      "description": "Embedded creator organization metadata inside a full model record.",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "logo"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/ProviderType"
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "website": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "description": {
+          "$ref": "#/$defs/BilingualText"
+        },
+        "logo": {
+          "$ref": "#/$defs/LogoRef"
+        }
+      },
+      "additionalProperties": true
+    },
+    "Modalities": {
+      "type": "object",
+      "required": [
+        "input",
+        "output"
+      ],
+      "properties": {
+        "input": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Modality"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "output": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Modality"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Capabilities": {
+      "type": "object",
+      "required": [
+        "reasoning",
+        "tool_use",
+        "structured_output",
+        "vision",
+        "audio_in",
+        "audio_out",
+        "video_in",
+        "video_out",
+        "web_search",
+        "fine_tunable"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "boolean"
+        },
+        "tool_use": {
+          "type": "boolean"
+        },
+        "structured_output": {
+          "type": "boolean"
+        },
+        "vision": {
+          "type": "boolean"
+        },
+        "audio_in": {
+          "type": "boolean"
+        },
+        "audio_out": {
+          "type": "boolean"
+        },
+        "video_in": {
+          "type": "boolean"
+        },
+        "video_out": {
+          "type": "boolean"
+        },
+        "web_search": {
+          "type": "boolean"
+        },
+        "fine_tunable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "Availability": {
+      "type": "object",
+      "required": [
+        "cloud_api",
+        "local_weights",
+        "web_app",
+        "on_device_edge"
+      ],
+      "properties": {
+        "cloud_api": {
+          "type": "boolean"
+        },
+        "local_weights": {
+          "type": "boolean"
+        },
+        "web_app": {
+          "type": "boolean"
+        },
+        "on_device_edge": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "LocalVariant": {
+      "type": "object",
+      "description": "Repackaged or quantized local distribution variant (GGUF, MLX, ONNX, ComfyUI, etc.).",
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "repo_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantization": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "Deployment": {
+      "type": "object",
+      "required": [
+        "mode",
+        "availability",
+        "is_open_weight",
+        "local_formats",
+        "local_variants"
+      ],
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/DeploymentMode"
+        },
+        "availability": {
+          "$ref": "#/$defs/Availability"
+        },
+        "is_open_weight": {
+          "type": "boolean"
+        },
+        "local_formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "local_variants": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LocalVariant"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "License": {
+      "type": "object",
+      "required": [
+        "name",
+        "group",
+        "commercial_use"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group": {
+          "$ref": "#/$defs/LicenseGroup"
+        },
+        "commercial_use": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": true
+    },
+    "Specs": {
+      "type": "object",
+      "properties": {
+        "context_length": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "params_total_b": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "params_active_b": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "is_moe": {
+          "type": "boolean"
+        },
+        "architecture": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "transformer",
+            "moe",
+            "diffusion",
+            "diffusion_transformer",
+            "encoder",
+            "whisper",
+            "vits",
+            "ssm",
+            "hybrid_ssm",
+            "other"
+          ]
+        },
+        "release_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+        },
+        "knowledge_cutoff": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "HostedProviderOffer": {
+      "type": "object",
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_per_1m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_per_1m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cached_input_per_1m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_image": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_video_second": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_audio_minute": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "is_free": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "Pricing": {
+      "type": "object",
+      "required": [
+        "billing_type",
+        "tier",
+        "is_free",
+        "currency"
+      ],
+      "properties": {
+        "billing_type": {
+          "$ref": "#/$defs/BillingType"
+        },
+        "tier": {
+          "$ref": "#/$defs/PricingTier"
+        },
+        "is_free": {
+          "type": "boolean"
+        },
+        "free_tier_available": {
+          "type": "boolean"
+        },
+        "currency": {
+          "type": "string",
+          "default": "USD",
+          "minLength": 3,
+          "maxLength": 3
+        },
+        "input_per_1m_tokens": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_per_1m_tokens": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cached_input_per_1m_tokens": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_image": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_video_second": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_audio_minute": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_1m_chars": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_page": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_1k_queries": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "monthly_subscription_from": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sort_price_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "hosted_providers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HostedProviderOffer"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "QuantizationVram": {
+      "type": "object",
+      "properties": {
+        "fp16_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "q8_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "q4_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "iq4_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "Hardware": {
+      "type": "object",
+      "required": [
+        "runnable_locally",
+        "tier",
+        "cpu_runnable"
+      ],
+      "properties": {
+        "runnable_locally": {
+          "type": "boolean"
+        },
+        "tier": {
+          "$ref": "#/$defs/HardwareTier"
+        },
+        "min_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recommended_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "min_ram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "disk_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cpu_runnable": {
+          "type": "boolean"
+        },
+        "apple_silicon_ram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "moe_cpu_offload_friendly": {
+          "type": "boolean"
+        },
+        "quantizations": {
+          "$ref": "#/$defs/QuantizationVram"
+        }
+      },
+      "additionalProperties": true
+    },
+    "Flags": {
+      "type": "object",
+      "required": [
+        "is_deprecated",
+        "is_uncensored",
+        "requires_access_approval",
+        "is_repack"
+      ],
+      "properties": {
+        "is_deprecated": {
+          "type": "boolean"
+        },
+        "is_uncensored": {
+          "type": "boolean"
+        },
+        "requires_access_approval": {
+          "type": "boolean"
+        },
+        "is_repack": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "Metrics": {
+      "type": "object",
+      "properties": {
+        "hf_downloads": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hf_likes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "benchmarks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "I18n": {
+      "type": "object",
+      "required": [
+        "summary",
+        "description"
+      ],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/BilingualText"
+        },
+        "description": {
+          "$ref": "#/$defs/NullableBilingualText"
+        },
+        "notes": {
+          "$ref": "#/$defs/NullableBilingualText"
+        }
+      },
+      "additionalProperties": true
+    },
+    "Links": {
+      "type": "object",
+      "properties": {
+        "homepage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "hugging_face": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "openrouter": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "docs": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "ollama": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "paper": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "github": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "FullModel": {
+      "type": "object",
+      "title": "Full Catalog Model",
+      "description": "Complete model record stored in data/catalog.full.json, data/by-category/*.json, and data/by-provider/*.json.",
+      "required": [
+        "id",
+        "slug",
+        "name",
+        "company",
+        "logo",
+        "primary_category",
+        "tasks",
+        "modalities",
+        "capabilities",
+        "deployment",
+        "license",
+        "specs",
+        "pricing",
+        "hardware",
+        "flags",
+        "metrics",
+        "i18n",
+        "links",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique canonical model ID (typically provider/normalized-slug)."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "description": "URL-safe normalized model slug."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hugging_face_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "openrouter_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "company": {
+          "$ref": "#/$defs/CompanyRef"
+        },
+        "logo": {
+          "$ref": "#/$defs/LogoRef"
+        },
+        "primary_category": {
+          "$ref": "#/$defs/PrimaryCategory"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "modalities": {
+          "$ref": "#/$defs/Modalities"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/Capabilities"
+        },
+        "deployment": {
+          "$ref": "#/$defs/Deployment"
+        },
+        "license": {
+          "$ref": "#/$defs/License"
+        },
+        "specs": {
+          "$ref": "#/$defs/Specs"
+        },
+        "pricing": {
+          "$ref": "#/$defs/Pricing"
+        },
+        "hardware": {
+          "$ref": "#/$defs/Hardware"
+        },
+        "flags": {
+          "$ref": "#/$defs/Flags"
+        },
+        "metrics": {
+          "$ref": "#/$defs/Metrics"
+        },
+        "i18n": {
+          "$ref": "#/$defs/I18n"
+        },
+        "links": {
+          "$ref": "#/$defs/Links"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "not": {
+        "required": [
+          "provider_id",
+          "deployment_mode"
+        ]
+      },
+      "additionalProperties": true
+    },
+    "IndexModel": {
+      "type": "object",
+      "title": "Compact Index Model Item",
+      "description": "Lightweight denormalized model record stored in data/catalog.index.json for instant client-side filtering and sorting.",
+      "required": [
+        "id",
+        "slug",
+        "name",
+        "provider_id",
+        "provider_name",
+        "provider_logo",
+        "logo",
+        "deployment_mode",
+        "is_open_weight",
+        "primary_category",
+        "tasks",
+        "modalities_in",
+        "modalities_out",
+        "capabilities",
+        "pricing_tier",
+        "billing_type",
+        "is_free",
+        "hardware_tier",
+        "cpu_runnable",
+        "flags",
+        "hf_downloads",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_logo": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/LogoRef"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "logo": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/LogoRef"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "deployment_mode": {
+          "$ref": "#/$defs/DeploymentMode"
+        },
+        "is_open_weight": {
+          "type": "boolean"
+        },
+        "primary_category": {
+          "$ref": "#/$defs/PrimaryCategory"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "modalities_in": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Modality"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "modalities_out": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Modality"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "capabilities": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Capabilities"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "context_length": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "params_total_b": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "params_active_b": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pricing_tier": {
+          "$ref": "#/$defs/PricingTier"
+        },
+        "billing_type": {
+          "$ref": "#/$defs/BillingType"
+        },
+        "sort_price_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "input_per_1m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_per_1m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_image": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "per_video_second": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "is_free": {
+          "type": "boolean"
+        },
+        "hardware_tier": {
+          "$ref": "#/$defs/HardwareTier"
+        },
+        "min_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "min_ram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cpu_runnable": {
+          "type": "boolean"
+        },
+        "license_group": {
+          "$ref": "#/$defs/LicenseGroup"
+        },
+        "commercial_use": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "flags": {
+          "$ref": "#/$defs/Flags"
+        },
+        "hf_downloads": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "release_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+        },
+        "summary": {
+          "$ref": "#/$defs/BilingualText"
+        }
+      },
+      "not": {
+        "required": [
+          "company",
+          "i18n"
+        ]
+      },
+      "additionalProperties": true
+    },
+    "ProviderRecord": {
+      "type": "object",
+      "title": "Provider Directory Entry",
+      "description": "Provider object stored in data/providers.json.",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "description",
+        "logo",
+        "model_count",
+        "categories"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/ProviderType"
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "website": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "description": {
+          "$ref": "#/$defs/BilingualText"
+        },
+        "logo": {
+          "$ref": "#/$defs/LogoRef"
+        },
+        "model_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PrimaryCategory"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "CatalogFullDocument": {
+      "title": "catalog.full.json Document",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FullModel"
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "models"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "generated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FullModel"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "CatalogIndexDocument": {
+      "title": "catalog.index.json Document",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IndexModel"
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "models"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "generated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IndexModel"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  }
+}

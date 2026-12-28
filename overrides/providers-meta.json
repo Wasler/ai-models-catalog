@@ -1,0 +1,2202 @@
+{
+  "openai": {
+    "id": "openai",
+    "name": "OpenAI",
+    "type": "company",
+    "country": "US",
+    "website": "https://openai.com",
+    "description": {
+      "en": "AI research and deployment company behind the GPT, o-series reasoning, Codex, DALL-E, Sora, and Whisper model families.",
+      "uk": "Американська AI-компанія, розробник сімейств моделей GPT, o-серії для міркувань, Codex, DALL-E, Sora та Whisper."
+    }
+  },
+  "anthropic": {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.anthropic.com",
+    "description": {
+      "en": "AI safety and research company developing the Claude family of frontier models for coding, reasoning, and agentic workflows.",
+      "uk": "Дослідницька компанія з безпеки ШІ, творець сімейства флагманських моделей Claude для програмування, аналізу та агентів."
+    }
+  },
+  "google": {
+    "id": "google",
+    "name": "Google (DeepMind)",
+    "type": "company",
+    "country": "US",
+    "website": "https://deepmind.google",
+    "description": {
+      "en": "Creator of the Gemini multimodal frontier models, open-weight Gemma family, Imagen, Veo, Lyria, T5, and BERT.",
+      "uk": "Розробник мультимодальних моделей Gemini, відкритого сімейства Gemma, а також Imagen, Veo, Lyria, T5 і BERT."
+    }
+  },
+  "meta": {
+    "id": "meta",
+    "name": "Meta AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://ai.meta.com",
+    "description": {
+      "en": "Pioneer of open-weight foundation models including Llama, Segment Anything (SAM), Seamless, NLLB, MusicGen, and DINOv2.",
+      "uk": "Один із лідерів відкритих базових моделей: Llama, Segment Anything (SAM), Seamless, NLLB, MusicGen і DINOv2."
+    }
+  },
+  "microsoft": {
+    "id": "microsoft",
+    "name": "Microsoft",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.microsoft.com/en-us/research/theme/artificial-intelligence/",
+    "description": {
+      "en": "Developer of compact high-efficiency Phi models, Florence vision models, E5 embeddings, DeBERTa, TrOCR, and TRELLIS 3D.",
+      "uk": "Творець ефективних компактних моделей Phi, зорових моделей Florence, ембедингів E5, DeBERTa, TrOCR і 3D-генератора TRELLIS."
+    }
+  },
+  "nvidia": {
+    "id": "nvidia",
+    "name": "NVIDIA",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.nvidia.com/en-us/ai/",
+    "description": {
+      "en": "AI computing leader releasing open Nemotron LLMs, Parakeet and Canary speech models, Cosmos world models, and SegFormer.",
+      "uk": "Лідер AI-обчислень, автор відкритих LLM Nemotron, мовленнєвих моделей Parakeet і Canary, Cosmos та SegFormer."
+    }
+  },
+  "apple": {
+    "id": "apple",
+    "name": "Apple",
+    "type": "company",
+    "country": "US",
+    "website": "https://machinelearning.apple.com",
+    "description": {
+      "en": "Creator of Apple Intelligence on-device and Private Cloud Compute foundation models alongside OpenELM, Depth Pro, and FastVLM.",
+      "uk": "Розробник гібридних моделей Apple Intelligence (на пристрої + Private Cloud Compute), а також OpenELM, Depth Pro і FastVLM."
+    }
+  },
+  "amazon": {
+    "id": "amazon",
+    "name": "Amazon",
+    "type": "company",
+    "country": "US",
+    "website": "https://aws.amazon.com/ai/generative-ai/nova/",
+    "description": {
+      "en": "Cloud and AI company behind the Amazon Nova multimodal, image, video, and speech models and the Titan family on AWS.",
+      "uk": "Компанія-творець сімейств мультимодальних, відео-, графічних і голосових моделей Amazon Nova та Titan на базі AWS."
+    }
+  },
+  "ibm": {
+    "id": "ibm",
+    "name": "IBM",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.ibm.com/granite",
+    "description": {
+      "en": "Enterprise AI developer releasing Apache-2.0 licensed Granite language, code, vision, embedding, and Docling document models.",
+      "uk": "Розробник корпоративних відкритих моделей Granite (Apache-2.0) для тексту, коду, ембедингів і розпізнавання документів Docling."
+    }
+  },
+  "xai": {
+    "id": "xai",
+    "name": "xAI",
+    "type": "company",
+    "country": "US",
+    "website": "https://x.ai",
+    "description": {
+      "en": "AI company founded by Elon Musk building the Grok family of reasoning, multimodal, and real-time search models.",
+      "uk": "AI-компанія Ілона Маска, що створює сімейство моделей Grok для міркувань, мультимодальності та пошуку в реальному часі."
+    }
+  },
+  "alibaba": {
+    "id": "alibaba",
+    "name": "Alibaba Cloud (Qwen)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://qwenlm.github.io",
+    "description": {
+      "en": "Major open-weight and cloud AI ecosystem creator behind Qwen LLMs and VLMs, Wan video generation, GTE embeddings, and CosyVoice.",
+      "uk": "Творець екосистеми відкритих і хмарних моделей Qwen (LLM, код, VLM), генератора відео Wan, ембедингів GTE та CosyVoice."
+    }
+  },
+  "deepseek": {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.deepseek.com",
+    "description": {
+      "en": "AI research company known for frontier open-weight MoE and reasoning models including DeepSeek-V3, DeepSeek-R1, and DeepSeek-Coder.",
+      "uk": "Дослідницька AI-компанія, відома відкритими MoE-моделями та моделями міркувань DeepSeek-V3, DeepSeek-R1 і DeepSeek-Coder."
+    }
+  },
+  "zhipu": {
+    "id": "zhipu",
+    "name": "Zhipu AI (Z.ai)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://z.ai",
+    "description": {
+      "en": "Creator of the GLM / ChatGLM language and vision-language models, CogVideoX video generators, CodeGeeX, and GLM-OCR.",
+      "uk": "Розробник сімейства моделей GLM / ChatGLM, генератора відео CogVideoX, кодових моделей CodeGeeX та GLM-OCR."
+    }
+  },
+  "bytedance": {
+    "id": "bytedance",
+    "name": "ByteDance (Seed)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://seed.bytedance.com",
+    "description": {
+      "en": "Developer of Doubao LLMs, Seed reasoning and coding models, Seedance video generation, Seedream imaging, and UI-TARS agents.",
+      "uk": "Творець моделей Doubao, дослідницького підрозділу Seed, генератора відео Seedance, зображень Seedream та агентів UI-TARS."
+    }
+  },
+  "tencent": {
+    "id": "tencent",
+    "name": "Tencent (Hunyuan)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://hunyuan.tencent.com",
+    "description": {
+      "en": "Technology giant releasing the Hunyuan suite spanning large language models, HunyuanVideo, Hunyuan3D, and image generation.",
+      "uk": "Технологічний гігант, розробник відкритої та хмарної лінійки Hunyuan для тексту, відео (HunyuanVideo) та 3D (Hunyuan3D)."
+    }
+  },
+  "baidu": {
+    "id": "baidu",
+    "name": "Baidu",
+    "type": "company",
+    "country": "CN",
+    "website": "https://yiyan.baidu.com",
+    "description": {
+      "en": "Creator of the ERNIE (Wenxin) foundation model series and the widely used PaddleOCR open-source document recognition suite.",
+      "uk": "Розробник базових моделей ERNIE (Wenxin) та однієї з найпопулярніших відкритих систем розпізнавання тексту PaddleOCR."
+    }
+  },
+  "moonshot": {
+    "id": "moonshot",
+    "name": "Moonshot AI (Kimi)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.moonshot.ai",
+    "description": {
+      "en": "AI lab behind the Kimi long-context, reasoning, and agentic open-weight and cloud models.",
+      "uk": "AI-лабораторія, розробник моделей Kimi з підтримкою довгого контексту, глибоких міркувань та агентних сценаріїв."
+    }
+  },
+  "minimax": {
+    "id": "minimax",
+    "name": "MiniMax",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.minimax.io",
+    "description": {
+      "en": "Multimodal AI company creating MiniMax long-context LLMs, Hailuo video generation, and expressive Speech-02 voice synthesis.",
+      "uk": "Мультимодальна AI-компанія, автор моделей MiniMax LLM, генератора відео Hailuo та виразного синтезу мовлення Speech-02."
+    }
+  },
+  "mistral": {
+    "id": "mistral",
+    "name": "Mistral AI",
+    "type": "company",
+    "country": "FR",
+    "website": "https://mistral.ai",
+    "description": {
+      "en": "European frontier AI company developing Mistral, Mixtral, Codestral, Devstral, Pixtral, Ministral, Magistral, and Mistral OCR.",
+      "uk": "Європейська AI-компанія з Франції, розробник моделей Mistral, Mixtral, Codestral, Devstral, Pixtral, Ministral та Mistral OCR."
+    }
+  },
+  "cohere": {
+    "id": "cohere",
+    "name": "Cohere",
+    "type": "company",
+    "country": "CA",
+    "website": "https://cohere.com",
+    "description": {
+      "en": "Enterprise AI leader building Command LLMs, multilingual open-weight Aya models, and industry-standard Embed and Rerank models.",
+      "uk": "Канадський лідер корпоративного ШІ: моделі Command, багатомовне відкрите сімейство Aya, а також Embed і Rerank для пошуку."
+    }
+  },
+  "huawei": {
+    "id": "huawei",
+    "name": "Huawei (Noah's Ark Lab)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.noahlab.com.hk",
+    "description": {
+      "en": "Research and engineering organization behind Pangu foundation models, PixArt diffusion transformers, and TinyBERT.",
+      "uk": "Технологічна компанія та лабораторія Noah's Ark Lab, розробники моделей Pangu, PixArt і TinyBERT."
+    }
+  },
+  "samsung": {
+    "id": "samsung",
+    "name": "Samsung",
+    "type": "company",
+    "country": "KR",
+    "website": "https://research.samsung.com",
+    "description": {
+      "en": "Developer of Samsung Gauss on-device and hybrid generative AI models integrated across Galaxy devices.",
+      "uk": "Розробник гібридних і локальних моделей Samsung Gauss для смартфонів і пристроїв екосистеми Galaxy."
+    }
+  },
+  "qualcomm": {
+    "id": "qualcomm",
+    "name": "Qualcomm",
+    "type": "company",
+    "country": "US",
+    "website": "https://aihub.qualcomm.com",
+    "description": {
+      "en": "Mobile and edge silicon leader optimizing quantized LLMs, vision, and audio models for Snapdragon NPUs via Qualcomm AI Hub.",
+      "uk": "Лідер мобільних NPU-чипів, який оптимізує компактні LLM, зорові та аудіомоделі для пристроїв Snapdragon через AI Hub."
+    }
+  },
+  "amd": {
+    "id": "amd",
+    "name": "AMD",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.amd.com/en/solutions/ai.html",
+    "description": {
+      "en": "Compute hardware leader releasing open-source Instella LLMs and European multilingual models with Silo AI on ROCm.",
+      "uk": "Виробник графічних і серверних процесорів, який випускає відкриті моделі Instella та європейські LLM разом із Silo AI."
+    }
+  },
+  "intel": {
+    "id": "intel",
+    "name": "Intel",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.intel.com/content/www/us/en/artificial-intelligence/overview.html",
+    "description": {
+      "en": "Developer of DPT monocular depth models, NeuralChat, and hardware-optimized open models for CPUs and edge accelerators.",
+      "uk": "Розробник моделей оцінки глибини DPT, NeuralChat та оптимізованих моделей для CPU і периферійних прискорювачів."
+    }
+  },
+  "zeroone": {
+    "id": "zeroone",
+    "name": "01.AI",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.01.ai",
+    "description": {
+      "en": "AI company founded by Kai-Fu Lee behind the bilingual open-weight and cloud Yi model family.",
+      "uk": "AI-компанія Кая-Фу Лі, творець популярного відкритого та хмарного сімейства моделей Yi."
+    }
+  },
+  "stepfun": {
+    "id": "stepfun",
+    "name": "StepFun",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.stepfun.com",
+    "description": {
+      "en": "Multimodal AI lab creating Step LLMs, Step-Audio, Step-Video, and the GOT-OCR2 open document OCR model.",
+      "uk": "Мультимодальна AI-лабораторія, автор моделей Step LLM, Step-Audio, Step-Video та відкритої OCR-моделі GOT-OCR2."
+    }
+  },
+  "sensetime": {
+    "id": "sensetime",
+    "name": "SenseTime",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.sensetime.com",
+    "description": {
+      "en": "Computer vision and foundation model company behind the SenseNova multimodal and language model suite.",
+      "uk": "Компанія у сфері комп'ютерного зору та базових моделей, творець мультимодальної лінійки SenseNova."
+    }
+  },
+  "baichuan": {
+    "id": "baichuan",
+    "name": "Baichuan AI",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.baichuan-ai.com",
+    "description": {
+      "en": "AI company building open-weight and commercial Baichuan language and medical-domain models.",
+      "uk": "AI-компанія, що розробляє відкриті та комерційні мовні й медичні моделі серії Baichuan."
+    }
+  },
+  "iflytek": {
+    "id": "iflytek",
+    "name": "iFlytek",
+    "type": "company",
+    "country": "CN",
+    "website": "https://xinghuo.xfyun.cn",
+    "description": {
+      "en": "Speech technology and AI company developing the Spark language models and multilingual voice recognition systems.",
+      "uk": "Компанія мовленнєвих технологій, розробник мовних моделей Spark і систем розпізнавання голосу."
+    }
+  },
+  "xiaomi": {
+    "id": "xiaomi",
+    "name": "Xiaomi",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.mi.com",
+    "description": {
+      "en": "Consumer electronics company releasing compact open-weight MiMo reasoning and multimodal models.",
+      "uk": "Технологічна компанія, що випускає компактні відкриті моделі міркувань і мультимодальності MiMo."
+    }
+  },
+  "meituan": {
+    "id": "meituan",
+    "name": "Meituan",
+    "type": "company",
+    "country": "CN",
+    "website": "https://longcat.chat",
+    "description": {
+      "en": "Technology company developing open-weight high-throughput LongCat MoE language models.",
+      "uk": "Технологічна компанія, розробник високошвидкісних відкритих MoE-моделей LongCat."
+    }
+  },
+  "antgroup": {
+    "id": "antgroup",
+    "name": "Ant Group (InclusionAI)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://github.com/inclusionAI",
+    "description": {
+      "en": "Ant Group's open-source AI research initiative (InclusionAI) releasing Ling MoE LLMs, Ring reasoning models, and Ming omni-modal models.",
+      "uk": "Відкрита AI-ініціатива Ant Group (InclusionAI), автор MoE-моделей Ling, моделей міркувань Ring та омнімодальної лінійки Ming."
+    }
+  },
+  "shanghai-ai-lab": {
+    "id": "shanghai-ai-lab",
+    "name": "Shanghai AI Laboratory",
+    "type": "lab",
+    "country": "CN",
+    "website": "https://www.shlab.org.cn",
+    "description": {
+      "en": "Leading AI research institute behind the open-source InternLM, InternVL, InternVideo, and OpenGVLab vision ecosystems.",
+      "uk": "Провідний дослідницький інститут ШІ, творець відкритих сімейств InternLM, InternVL, InternVideo та OpenGVLab."
+    }
+  },
+  "openbmb": {
+    "id": "openbmb",
+    "name": "OpenBMB (ModelBest)",
+    "type": "open_source_org",
+    "country": "CN",
+    "website": "https://www.openbmb.org",
+    "description": {
+      "en": "Open-source model community known for edge-efficient MiniCPM, MiniCPM-V vision, and MiniCPM-o omni-modal models.",
+      "uk": "Відкрита спільнота розробників ефективних компактних моделей MiniCPM, MiniCPM-V і мультимодальних MiniCPM-o."
+    }
+  },
+  "baai": {
+    "id": "baai",
+    "name": "BAAI",
+    "type": "lab",
+    "country": "CN",
+    "website": "https://www.baai.ac.cn",
+    "description": {
+      "en": "Beijing Academy of Artificial Intelligence, creator of the BGE / BGE-M3 embeddings, BGE-Reranker, Emu, and OmniGen families.",
+      "uk": "Пекінська академія ШІ, розробник популярних ембедингів BGE і BGE-M3, реранкерів BGE-Reranker, Emu та OmniGen."
+    }
+  },
+  "perplexity": {
+    "id": "perplexity",
+    "name": "Perplexity AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.perplexity.ai",
+    "description": {
+      "en": "AI answer engine developing the search-grounded Sonar API model family and open fine-tunes like r1-1776.",
+      "uk": "Пошукова AI-платформа, розробник моделей Sonar із вбудованим живим вебпошуком та цитуванням джерел."
+    }
+  },
+  "ai21": {
+    "id": "ai21",
+    "name": "AI21 Labs",
+    "type": "company",
+    "country": "IL",
+    "website": "https://www.ai21.com",
+    "description": {
+      "en": "Enterprise AI lab pioneering hybrid SSM-Transformer architectures with the Jamba long-context model family.",
+      "uk": "Ізраїльська AI-лабораторія, творець гібридних SSM-Transformer моделей Jamba із великим контекстом."
+    }
+  },
+  "databricks": {
+    "id": "databricks",
+    "name": "Databricks (MosaicML)",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.databricks.com",
+    "description": {
+      "en": "Data and AI platform behind the open-weight DBRX MoE LLM, MPT series, and Mosaic AI infrastructure.",
+      "uk": "Платформа даних і ШІ, автор відкритої MoE-моделі DBRX, лінійки MPT та інфраструктури Mosaic AI."
+    }
+  },
+  "snowflake": {
+    "id": "snowflake",
+    "name": "Snowflake",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.snowflake.com/en/product/features/cortex/",
+    "description": {
+      "en": "Enterprise data cloud company releasing open Apache-2.0 Snowflake Arctic LLMs and high-ranking Arctic Embed models.",
+      "uk": "Хмарна платформа даних, що випускає відкриті моделі Snowflake Arctic та топові ембединги Arctic Embed (Apache-2.0)."
+    }
+  },
+  "salesforce": {
+    "id": "salesforce",
+    "name": "Salesforce AI Research",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.salesforceairesearch.com",
+    "description": {
+      "en": "Research group behind BLIP and BLIP-2 vision-language models, CodeGen, xGen, and xLAM function-calling models.",
+      "uk": "Дослідницький підрозділ Salesforce, автор моделей BLIP / BLIP-2, CodeGen, xGen і агентних моделей xLAM."
+    }
+  },
+  "servicenow": {
+    "id": "servicenow",
+    "name": "ServiceNow Research",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.servicenow.com/research/",
+    "description": {
+      "en": "Enterprise research lab co-creating BigCode StarCoder and releasing compact open Apriel reasoning models.",
+      "uk": "Корпоративна лабораторія, співзасновник BigCode (StarCoder) і розробник відкритих моделей міркувань Apriel."
+    }
+  },
+  "writer": {
+    "id": "writer",
+    "name": "Writer",
+    "type": "company",
+    "country": "US",
+    "website": "https://writer.com",
+    "description": {
+      "en": "Enterprise generative AI company building the Palmyra family of domain-specialized language models.",
+      "uk": "Компанія корпоративного генеративного ШІ, розробник сімейства мовних моделей Palmyra."
+    }
+  },
+  "inflection": {
+    "id": "inflection",
+    "name": "Inflection AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://inflection.ai",
+    "description": {
+      "en": "AI studio focused on emotionally intelligent conversational models powering the Pi assistant.",
+      "uk": "AI-студія, що створює діалогові моделі серії Inflection, які лежать в основі асистента Pi."
+    }
+  },
+  "reka": {
+    "id": "reka",
+    "name": "Reka AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.reka.ai",
+    "description": {
+      "en": "Multimodal AI research company developing Reka Core, Flash, and Edge models for text, vision, audio, and video.",
+      "uk": "Мультимодальна AI-компанія, розробник моделей Reka Core, Flash та Edge для тексту, зображень, аудіо й відео."
+    }
+  },
+  "liquid": {
+    "id": "liquid",
+    "name": "Liquid AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.liquid.ai",
+    "description": {
+      "en": "MIT spinout building compact non-transformer Liquid Foundation Models (LFM) optimized for on-device and low-memory inference.",
+      "uk": "Стартап вихідців із MIT, автор компактних моделей LFM (Liquid Foundation Models) для локального та мобільного запуску."
+    }
+  },
+  "inception": {
+    "id": "inception",
+    "name": "Inception Labs",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.inceptionlabs.ai",
+    "description": {
+      "en": "Pioneer of commercial diffusion large language models (dLLMs) with the ultra-fast Mercury model family.",
+      "uk": "Піонер комерційних дифузійних мовних моделей (dLLM), розробник надшвидкої лінійки Mercury."
+    }
+  },
+  "arcee": {
+    "id": "arcee",
+    "name": "Arcee AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.arcee.ai",
+    "description": {
+      "en": "Small language model and model-merging specialist creating the open-weight Virtuoso, Blitz, and Trinity families.",
+      "uk": "Спеціаліст із малих мовних моделей і злиття ваг, творець сімейств Virtuoso, Blitz і Trinity."
+    }
+  },
+  "nousresearch": {
+    "id": "nousresearch",
+    "name": "Nous Research",
+    "type": "lab",
+    "country": "US",
+    "website": "https://nousresearch.com",
+    "description": {
+      "en": "Open-source AI research collective famous for the Hermes and DeepHermes instruction, tool-use, and reasoning models.",
+      "uk": "Відкрита дослідницька лабораторія, відома популярними моделями Hermes і DeepHermes для діалогу, інструментів і міркувань."
+    }
+  },
+  "upstage": {
+    "id": "upstage",
+    "name": "Upstage",
+    "type": "company",
+    "country": "KR",
+    "website": "https://www.upstage.ai",
+    "description": {
+      "en": "Korean AI company developing the Solar LLM family and enterprise Document Parse OCR solutions.",
+      "uk": "Південнокорейська AI-компанія, розробник мовних моделей Solar та інструментів розпізнавання документів Document Parse."
+    }
+  },
+  "lg": {
+    "id": "lg",
+    "name": "LG AI Research",
+    "type": "lab",
+    "country": "KR",
+    "website": "https://www.lgresearch.ai",
+    "description": {
+      "en": "Research arm of LG developing the bilingual English-Korean open-weight EXAONE language and reasoning models.",
+      "uk": "Дослідницький центр LG, творець відкритих мовних і міркувальних моделей EXAONE."
+    }
+  },
+  "naver": {
+    "id": "naver",
+    "name": "NAVER",
+    "type": "company",
+    "country": "KR",
+    "website": "https://clova.ai",
+    "description": {
+      "en": "Korean tech leader behind HyperCLOVA X language models and the open-source Donut OCR-free document understanding model.",
+      "uk": "Південнокорейський технологічний лідер, автор моделей HyperCLOVA X і відкритої документної моделі Donut."
+    }
+  },
+  "tii": {
+    "id": "tii",
+    "name": "Technology Innovation Institute (TII)",
+    "type": "lab",
+    "country": "AE",
+    "website": "https://www.tii.ae",
+    "description": {
+      "en": "Abu Dhabi research institute behind the open-source Falcon, Falcon Mamba, and Falcon-H1 hybrid language models.",
+      "uk": "Дослідницький інститут з Абу-Дабі, розробник відкритого сімейства моделей Falcon, Falcon Mamba та Falcon-H1."
+    }
+  },
+  "g42": {
+    "id": "g42",
+    "name": "Inception (G42 / Core42)",
+    "type": "company",
+    "country": "AE",
+    "website": "https://www.inceptionai.ai",
+    "description": {
+      "en": "UAE AI organization developing the Jais family of open-weight Arabic-English bilingual large language models.",
+      "uk": "AI-організація з ОАЕ, творець відкритих двомовних моделей Jais для арабської та англійської мов."
+    }
+  },
+  "aleph-alpha": {
+    "id": "aleph-alpha",
+    "name": "Aleph Alpha",
+    "type": "company",
+    "country": "DE",
+    "website": "https://aleph-alpha.com",
+    "description": {
+      "en": "German enterprise AI company building sovereign European language models including Pharia and Luminous.",
+      "uk": "Німецька корпоративна AI-компанія, розробник європейських суверенних мовних моделей Pharia та Luminous."
+    }
+  },
+  "sakana": {
+    "id": "sakana",
+    "name": "Sakana AI",
+    "type": "company",
+    "country": "JP",
+    "website": "https://sakana.ai",
+    "description": {
+      "en": "Tokyo AI research company pioneering nature-inspired evolutionary model merging and autonomous AI Scientist systems.",
+      "uk": "Токійська AI-компанія, піонер еволюційного злиття моделей і систем автоматизованих наукових досліджень."
+    }
+  },
+  "sarvam": {
+    "id": "sarvam",
+    "name": "Sarvam AI",
+    "type": "company",
+    "country": "IN",
+    "website": "https://www.sarvam.ai",
+    "description": {
+      "en": "Indian full-stack AI company building multilingual Indic LLMs, speech recognition, and voice synthesis models.",
+      "uk": "Індійська AI-компанія, розробник багатомовних мовних і голосових моделей для індійських мов."
+    }
+  },
+  "prime-intellect": {
+    "id": "prime-intellect",
+    "name": "Prime Intellect",
+    "type": "lab",
+    "country": "US",
+    "website": "https://www.primeintellect.ai",
+    "description": {
+      "en": "Decentralized AI research platform training open-source reasoning models such as the INTELLECT series.",
+      "uk": "Платформа розподіленого навчання ШІ, що створює відкриті моделі міркувань серії INTELLECT."
+    }
+  },
+  "essentialai": {
+    "id": "essentialai",
+    "name": "Essential AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.essential.ai",
+    "description": {
+      "en": "AI research company co-founded by Transformer co-authors developing open enterprise and coding models.",
+      "uk": "Дослідницька AI-компанія, заснована співавторами архітектури Transformer, розробник відкритих моделей для бізнесу й коду."
+    }
+  },
+  "contextual": {
+    "id": "contextual",
+    "name": "Contextual AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://contextual.ai",
+    "description": {
+      "en": "Enterprise RAG specialist developing grounded language models and instruction-following neural rerankers.",
+      "uk": "Компанія спеціалізованих RAG-рішень, розробник моделей із перевіркою фактів та інструктивних реранкерів."
+    }
+  },
+  "bfl": {
+    "id": "bfl",
+    "name": "Black Forest Labs",
+    "type": "company",
+    "country": "DE",
+    "website": "https://bfl.ai",
+    "description": {
+      "en": "German frontier visual AI lab founded by Stable Diffusion co-creators, behind the FLUX image generation and Kontext editing models.",
+      "uk": "Німецька лабораторія візуального ШІ від творців Stable Diffusion, розробник генераторів та редакторів зображень FLUX."
+    }
+  },
+  "stability": {
+    "id": "stability",
+    "name": "Stability AI",
+    "type": "company",
+    "country": "GB",
+    "website": "https://stability.ai",
+    "description": {
+      "en": "Generative media pioneer behind Stable Diffusion (1.5, SDXL, SD 3.5), Stable Audio, Stable Video Diffusion, and Stable Fast 3D.",
+      "uk": "Піонер відкритого генеративного медіа: Stable Diffusion (1.5, SDXL, SD 3.5), Stable Audio, SVD та Stable Fast 3D."
+    }
+  },
+  "midjourney": {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.midjourney.com",
+    "description": {
+      "en": "Independent research lab renowned for photorealistic and artistic text-to-image and video models.",
+      "uk": "Незалежна лабораторія, відома флагманськими художніми та фотореалістичними моделями генерації зображень і відео."
+    }
+  },
+  "ideogram": {
+    "id": "ideogram",
+    "name": "Ideogram",
+    "type": "company",
+    "country": "CA",
+    "website": "https://ideogram.ai",
+    "description": {
+      "en": "Visual AI company specializing in accurate typography, graphic design, and photorealistic image generation.",
+      "uk": "Канадська компанія візуального ШІ, що спеціалізується на точній типографіці, графічному дизайні та генерації зображень."
+    }
+  },
+  "recraft": {
+    "id": "recraft",
+    "name": "Recraft",
+    "type": "company",
+    "country": "GB",
+    "website": "https://www.recraft.ai",
+    "description": {
+      "en": "Design-focused AI lab creating Recraft V3 models for brand-consistent raster graphics, vector SVGs, and typography.",
+      "uk": "Британська дизайн-лабораторія, автор моделей Recraft V3 для генерації векторних SVG, ілюстрацій та брендової графіки."
+    }
+  },
+  "playground": {
+    "id": "playground",
+    "name": "Playground AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://playground.com",
+    "description": {
+      "en": "Creative image-generation company behind the aesthetic Playground v2.5 and v3 diffusion models.",
+      "uk": "Компанія креативного ШІ, розробник естетичних дифузійних моделей генерації зображень Playground v2.5 та v3."
+    }
+  },
+  "bria": {
+    "id": "bria",
+    "name": "Bria AI",
+    "type": "company",
+    "country": "IL",
+    "website": "https://bria.ai",
+    "description": {
+      "en": "Visual AI platform building licensed commercial image-generation and industry-leading RMBG background removal models.",
+      "uk": "Компанія візуального ШІ, автор ліцензованих комерційних генераторів зображень і популярної моделі видалення фону RMBG."
+    }
+  },
+  "adobe": {
+    "id": "adobe",
+    "name": "Adobe",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.adobe.com/products/firefly.html",
+    "description": {
+      "en": "Creative software leader developing commercially safe Adobe Firefly image, vector, and video generation models.",
+      "uk": "Лідер креативного ПЗ, розробник комерційно безпечного сімейства генеративних моделей Adobe Firefly."
+    }
+  },
+  "runway": {
+    "id": "runway",
+    "name": "Runway",
+    "type": "company",
+    "country": "US",
+    "website": "https://runwayml.com",
+    "description": {
+      "en": "Applied AI creative studio pioneering cinematic AI video generation with the Gen-3 Alpha and Gen-4 model families.",
+      "uk": "Креативна AI-студія, один із піонерів кінематографічної генерації відео серій Gen-3 Alpha та Gen-4."
+    }
+  },
+  "kling": {
+    "id": "kling",
+    "name": "Kling AI (Kuaishou)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://klingai.com",
+    "description": {
+      "en": "Kuaishou's generative media platform behind the realistic Kling video models and the open-weight Kolors image generator.",
+      "uk": "Генеративна медіаплатформа Kuaishou, автор реалістичних відеомоделей Kling та відкритого генератора зображень Kolors."
+    }
+  },
+  "luma": {
+    "id": "luma",
+    "name": "Luma AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://lumalabs.ai",
+    "description": {
+      "en": "Multimodal visual AI company creating Dream Machine, Ray 2 video models, Photon image generation, and 3D capture tools.",
+      "uk": "Компанія візуального ШІ, творець генератора відео Dream Machine / Ray 2, моделі зображень Photon і 3D-інструментів."
+    }
+  },
+  "pika": {
+    "id": "pika",
+    "name": "Pika",
+    "type": "company",
+    "country": "US",
+    "website": "https://pika.art",
+    "description": {
+      "en": "AI video creation company building Pika models for expressive text-to-video, image-to-video, and creative scene effects.",
+      "uk": "Компанія генерації відео, розробник моделей Pika для анімації зображень, відеоефектів і креативних роликів."
+    }
+  },
+  "vidu": {
+    "id": "vidu",
+    "name": "Vidu (Shengshu AI)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.vidu.com",
+    "description": {
+      "en": "Tsinghua-affiliated visual AI lab developing the high-consistency Vidu video generation models.",
+      "uk": "Лабораторія візуального ШІ (Shengshu AI), розробник моделей генерації відео Vidu із високою узгодженістю персонажів."
+    }
+  },
+  "lightricks": {
+    "id": "lightricks",
+    "name": "Lightricks",
+    "type": "company",
+    "country": "IL",
+    "website": "https://www.lightricks.com",
+    "description": {
+      "en": "Creative technology company releasing the real-time open-weight LTX-Video and LTX-2 video generation models.",
+      "uk": "Ізраїльська креативна компанія, автор швидких відкритих моделей генерації відео LTX-Video та LTX-2."
+    }
+  },
+  "genmo": {
+    "id": "genmo",
+    "name": "Genmo",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.genmo.ai",
+    "description": {
+      "en": "AI video lab known for releasing Mochi 1, an open-source Apache-2.0 text-to-video diffusion transformer.",
+      "uk": "Лабораторія генерації відео, відома відкритою Apache-2.0 моделлю Mochi 1 для створення відео з тексту."
+    }
+  },
+  "pixverse": {
+    "id": "pixverse",
+    "name": "PixVerse",
+    "type": "company",
+    "country": "CN",
+    "website": "https://pixverse.ai",
+    "description": {
+      "en": "Generative video studio (AISphere) building fast consumer and API video synthesis models.",
+      "uk": "Студія генеративного відео (AISphere), розробник швидких моделей синтезу відео для вебсервісів та API."
+    }
+  },
+  "rhymes": {
+    "id": "rhymes",
+    "name": "Rhymes AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://rhymes.ai",
+    "description": {
+      "en": "Open-source multimodal lab behind the Allegro text-to-video model and Aria MoE vision-language model.",
+      "uk": "Відкрита мультимодальна лабораторія, розробник відеогенератора Allegro та MoE-моделі Aria."
+    }
+  },
+  "sand-ai": {
+    "id": "sand-ai",
+    "name": "Sand AI",
+    "type": "company",
+    "country": "CN",
+    "website": "https://sand.ai",
+    "description": {
+      "en": "Video generation research lab creator of the open-weight autoregressive MAGI-1 world and video model.",
+      "uk": "Дослідницька лабораторія генерації відео, автор відкритої авторегресивної відеомоделі MAGI-1."
+    }
+  },
+  "reve": {
+    "id": "reve",
+    "name": "Reve AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://preview.reve.art",
+    "description": {
+      "en": "Visual AI startup known for high prompt-adherence Reve Image generation and editing models.",
+      "uk": "Стартап візуального ШІ, відомий моделями Reve Image із високою точністю дотримання промптів."
+    }
+  },
+  "freepik": {
+    "id": "freepik",
+    "name": "Freepik",
+    "type": "company",
+    "country": "ES",
+    "website": "https://www.freepik.com",
+    "description": {
+      "en": "Creative asset platform releasing commercially licensed open-weight diffusion models such as F Lite.",
+      "uk": "Іспанська дизайн-платформа, що випускає відкриті комерційно ліцензовані моделі генерації зображень F Lite."
+    }
+  },
+  "fal": {
+    "id": "fal",
+    "name": "fal",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://fal.ai",
+    "description": {
+      "en": "High-speed generative media inference cloud also releasing open-weight AuraFlow and LoRA models.",
+      "uk": "Швидка хмарна платформа для генеративного медіа, також автор відкритої моделі AuraFlow."
+    }
+  },
+  "meshy": {
+    "id": "meshy",
+    "name": "Meshy",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.meshy.ai",
+    "description": {
+      "en": "3D generative AI company building text-to-3D, image-to-3D, and PBR texturing models for games and design.",
+      "uk": "Компанія 3D-генеративного ШІ, розробник моделей для створення 3D-асетів і PBR-текстур для ігор та дизайну."
+    }
+  },
+  "tripo": {
+    "id": "tripo",
+    "name": "Tripo AI (VAST)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.tripo3d.ai",
+    "description": {
+      "en": "3D AI lab behind the Tripo 2.5 commercial 3D generator and open-source TripoSR and TripoSG models.",
+      "uk": "Лабораторія 3D-генерації (VAST), творець комерційної платформи Tripo та відкритих моделей TripoSR і TripoSG."
+    }
+  },
+  "deemos": {
+    "id": "deemos",
+    "name": "Deemos (Hyper3D)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://hyper3d.ai",
+    "description": {
+      "en": "3D generative AI studio creator of the Rodin Gen-1.5 and Gen-2 high-detail 3D asset generation models.",
+      "uk": "Студія 3D-генерації, розробник високодеталізованих моделей створення 3D-асетів Rodin."
+    }
+  },
+  "hi-dream": {
+    "id": "hi-dream",
+    "name": "HiDream.ai",
+    "type": "company",
+    "country": "CN",
+    "website": "https://hidreamai.com",
+    "description": {
+      "en": "Generative media company releasing the MIT-licensed HiDream-I1 image generation and HiDream-E1 editing models.",
+      "uk": "Компанія генеративного медіа, автор відкритих (MIT) моделей генерації та редагування зображень HiDream-I1 і HiDream-E1."
+    }
+  },
+  "compvis": {
+    "id": "compvis",
+    "name": "CompVis (LMU Munich)",
+    "type": "lab",
+    "country": "DE",
+    "website": "https://ommer-lab.com",
+    "description": {
+      "en": "Computer Vision & Learning Group at LMU Munich that pioneered Latent Diffusion and original Stable Diffusion.",
+      "uk": "Дослідницька група комп'ютерного зору Мюнхенського університету (LMU), творці Latent Diffusion та першої Stable Diffusion."
+    }
+  },
+  "segmind": {
+    "id": "segmind",
+    "name": "Segmind",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.segmind.com",
+    "description": {
+      "en": "Generative media API platform and creator of distilled open-weight diffusion models like SSD-1B and Vega.",
+      "uk": "Платформа генеративного медіа та розробник прискорених відкритих дифузійних моделей SSD-1B і Vega."
+    }
+  },
+  "elevenlabs": {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "type": "company",
+    "country": "US",
+    "website": "https://elevenlabs.io",
+    "description": {
+      "en": "Voice AI leader developing Multilingual v2 and Flash v2.5 text-to-speech, voice cloning, sound effects, and Scribe STT.",
+      "uk": "Лідер голосового ШІ: реалістичний синтез мовлення Multilingual v2 і Flash v2.5, клонування голосу, SFX та Scribe STT."
+    }
+  },
+  "suno": {
+    "id": "suno",
+    "name": "Suno",
+    "type": "company",
+    "country": "US",
+    "website": "https://suno.com",
+    "description": {
+      "en": "AI music company creator of the Suno full-song generation models and the open-source Bark text-to-audio model.",
+      "uk": "Лідер генерації музики, розробник моделей створення повноцінних пісень Suno та відкритої моделі Bark."
+    }
+  },
+  "udio": {
+    "id": "udio",
+    "name": "Udio",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.udio.com",
+    "description": {
+      "en": "AI music generation studio founded by former Google DeepMind researchers producing studio-grade songs and vocals.",
+      "uk": "Музична AI-студія від колишніх дослідників Google DeepMind, що генерує студійні треки з вокалом."
+    }
+  },
+  "cartesia": {
+    "id": "cartesia",
+    "name": "Cartesia",
+    "type": "company",
+    "country": "US",
+    "website": "https://cartesia.ai",
+    "description": {
+      "en": "Real-time voice AI company building ultra-low-latency Sonic TTS and Ink speech recognition using state-space models.",
+      "uk": "Компанія голосового ШІ в реальному часі, розробник надшвидкого синтезу мовлення Sonic та STT-моделі Ink."
+    }
+  },
+  "fishaudio": {
+    "id": "fishaudio",
+    "name": "Fish Audio",
+    "type": "company",
+    "country": "US",
+    "website": "https://fish.audio",
+    "description": {
+      "en": "Speech AI company behind the expressive multilingual Fish Speech and OpenAudio text-to-speech and cloning models.",
+      "uk": "Компанія мовленнєвого ШІ, автор багатомовних моделей синтезу та клонування голосу Fish Speech і OpenAudio."
+    }
+  },
+  "deepgram": {
+    "id": "deepgram",
+    "name": "Deepgram",
+    "type": "company",
+    "country": "US",
+    "website": "https://deepgram.com",
+    "description": {
+      "en": "Voice AI infrastructure company known for high-speed Nova speech-to-text, Flux turn detection, and Aura TTS.",
+      "uk": "Платформа голосового ШІ, відома швидким розпізнаванням мовлення Nova STT та синтезом голосу Aura TTS."
+    }
+  },
+  "assemblyai": {
+    "id": "assemblyai",
+    "name": "AssemblyAI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.assemblyai.com",
+    "description": {
+      "en": "Speech AI company building Universal-2 and Slam-1 transcription, speaker diarization, and audio intelligence models.",
+      "uk": "Компанія мовленнєвої аналітики, розробник моделей транскрибації Universal-2, Slam-1 та діаризації дикторів."
+    }
+  },
+  "hexgrad": {
+    "id": "hexgrad",
+    "name": "Hexgrad (Kokoro)",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://huggingface.co/hexgrad",
+    "description": {
+      "en": "Open-source audio creator behind Kokoro-82M, an Apache-2.0 ultra-lightweight high-fidelity text-to-speech model.",
+      "uk": "Відкрита ініціатива, творець надлегкої й якісної Apache-2.0 моделі синтезу мовлення Kokoro-82M."
+    }
+  },
+  "coqui": {
+    "id": "coqui",
+    "name": "Coqui AI",
+    "type": "open_source_org",
+    "country": "DE",
+    "website": "https://github.com/coqui-ai/TTS",
+    "description": {
+      "en": "Open speech synthesis pioneer behind XTTS-v2, YourTTS, and the widely adopted Coqui TTS library.",
+      "uk": "Піонер відкритого синтезу мовлення, розробник популярної моделі клонування голосу XTTS-v2 та бібліотеки Coqui TTS."
+    }
+  },
+  "kyutai": {
+    "id": "kyutai",
+    "name": "Kyutai",
+    "type": "lab",
+    "country": "FR",
+    "website": "https://kyutai.org",
+    "description": {
+      "en": "French non-profit open-science AI lab that created Moshi full-duplex realtime voice AI, Hibiki speech translation, and Helium.",
+      "uk": "Французька некомерційна лабораторія відкритого ШІ, автор голосової моделі реального часу Moshi та перекладача Hibiki."
+    }
+  },
+  "sesame": {
+    "id": "sesame",
+    "name": "Sesame",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.sesame.com",
+    "description": {
+      "en": "Conversational voice AI lab releasing the open-weight CSM-1B conversational speech generation model.",
+      "uk": "Лабораторія природного голосового ШІ, розробник відкритої моделі діалогового мовлення CSM-1B."
+    }
+  },
+  "zyphra": {
+    "id": "zyphra",
+    "name": "Zyphra",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.zyphra.com",
+    "description": {
+      "en": "Open-source AI lab building Zonos expressive voice-cloning TTS and Zamba hybrid SSM language models.",
+      "uk": "Відкрита AI-лабораторія, автор виразної TTS-моделі Zonos та гібридних SSM-моделей Zamba."
+    }
+  },
+  "nari-labs": {
+    "id": "nari-labs",
+    "name": "Nari Labs",
+    "type": "lab",
+    "country": "KR",
+    "website": "https://github.com/nari-labs/dia",
+    "description": {
+      "en": "Independent Korean audio research lab creator of Dia-1.6B, an open-weight multi-speaker dialogue TTS model.",
+      "uk": "Незалежна корейська аудіолабораторія, творець відкритої моделі синтезу діалогів Dia-1.6B."
+    }
+  },
+  "canopy-labs": {
+    "id": "canopy-labs",
+    "name": "Canopy Labs",
+    "type": "company",
+    "country": "US",
+    "website": "https://canopylabs.ai",
+    "description": {
+      "en": "Voice AI lab releasing Orpheus TTS, an open Apache-2.0 Llama-based empathetic text-to-speech family.",
+      "uk": "Лабораторія голосового ШІ, розробник відкритого емоційного синтезатора мовлення Orpheus TTS (Apache-2.0)."
+    }
+  },
+  "resemble": {
+    "id": "resemble",
+    "name": "Resemble AI",
+    "type": "company",
+    "country": "CA",
+    "website": "https://www.resemble.ai",
+    "description": {
+      "en": "Voice AI and audio-security company creator of the open MIT-licensed Chatterbox zero-shot TTS model.",
+      "uk": "Канадська компанія голосового ШІ та аудіобезпеки, автор відкритої MIT-моделі Chatterbox TTS."
+    }
+  },
+  "swivid": {
+    "id": "swivid",
+    "name": "SWivid (F5-TTS)",
+    "type": "community",
+    "country": "CN",
+    "website": "https://github.com/SWivid/F5-TTS",
+    "description": {
+      "en": "Open-source speech research team behind F5-TTS, a fast flow-matching zero-shot voice cloning model.",
+      "uk": "Команда відкритих дослідників мовлення, автори швидкої моделі клонування голосу F5-TTS."
+    }
+  },
+  "rhasspy": {
+    "id": "rhasspy",
+    "name": "Rhasspy (Piper)",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://github.com/rhasspy/piper",
+    "description": {
+      "en": "Open-source offline voice assistant project behind Piper, a fast local neural TTS system running on CPU and Raspberry Pi.",
+      "uk": "Відкритий проєкт офлайн-голосу, творець швидкої локальної TTS-системи Piper, що працює навіть на CPU та Raspberry Pi."
+    }
+  },
+  "myshell": {
+    "id": "myshell",
+    "name": "MyShell",
+    "type": "company",
+    "country": "SG",
+    "website": "https://myshell.ai",
+    "description": {
+      "en": "AI consumer platform behind the open-source OpenVoice instant voice cloning and MeloTTS speech models.",
+      "uk": "AI-платформа з Сінгапуру, розробник відкритих моделей швидкого клонування голосу OpenVoice та MeloTTS."
+    }
+  },
+  "hume": {
+    "id": "hume",
+    "name": "Hume AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.hume.ai",
+    "description": {
+      "en": "Empathic voice AI lab developing Octave expressive text-to-speech and the Empathic Voice Interface (EVI).",
+      "uk": "Лабораторія емоційного голосового ШІ, розробник виразного синтезу мовлення Octave та інтерфейсу EVI."
+    }
+  },
+  "playht": {
+    "id": "playht",
+    "name": "PlayAI (PlayHT)",
+    "type": "company",
+    "country": "US",
+    "website": "https://play.ht",
+    "description": {
+      "en": "Conversational speech platform creator of PlayDialog and Play 3.0 multilingual voice synthesis models.",
+      "uk": "Платформа діалогового мовлення, розробник багатомовних голосових моделей PlayDialog та Play 3.0."
+    }
+  },
+  "speechmatics": {
+    "id": "speechmatics",
+    "name": "Speechmatics",
+    "type": "company",
+    "country": "GB",
+    "website": "https://www.speechmatics.com",
+    "description": {
+      "en": "UK speech technology company specializing in high-accuracy multilingual automatic speech recognition (Ursa).",
+      "uk": "Британська компанія мовленнєвих технологій, що спеціалізується на високоточному багатомовному розпізнаванні мовлення."
+    }
+  },
+  "acestep": {
+    "id": "acestep",
+    "name": "ACE-Step",
+    "type": "open_source_org",
+    "country": "CN",
+    "website": "https://github.com/ace-step/ACE-Step",
+    "description": {
+      "en": "Open-source music generation foundation model initiative created jointly by ACE Studio and StepFun.",
+      "uk": "Відкрита ініціатива ACE Studio та StepFun зі створення базової open-source моделі генерації музики ACE-Step."
+    }
+  },
+  "usefulsensors": {
+    "id": "usefulsensors",
+    "name": "Useful Sensors",
+    "type": "company",
+    "country": "US",
+    "website": "https://usefulsensors.com",
+    "description": {
+      "en": "Edge AI hardware and software company behind Moonshine, a fast low-latency ASR family optimized for edge devices.",
+      "uk": "Компанія периферійного ШІ, автор швидких компактних моделей розпізнавання мовлення Moonshine для edge-пристроїв."
+    }
+  },
+  "systran": {
+    "id": "systran",
+    "name": "SYSTRAN",
+    "type": "company",
+    "country": "FR",
+    "website": "https://www.systrangroup.com",
+    "description": {
+      "en": "Machine translation veteran behind CTranslate2, OpenNMT, and the hugely popular Faster-Whisper CTranslate2 models.",
+      "uk": "Французька компанія машинного перекладу, творець рушія CTranslate2, OpenNMT і популярних збірок Faster-Whisper."
+    }
+  },
+  "pyannote": {
+    "id": "pyannote",
+    "name": "pyannoteAI",
+    "type": "company",
+    "country": "FR",
+    "website": "https://www.pyannote.ai",
+    "description": {
+      "en": "Audio intelligence company developing the industry-standard pyannote open-source speaker diarization and VAD models.",
+      "uk": "Французька компанія аудіоаналітики, розробник стандартних для індустрії моделей діаризації дикторів pyannote."
+    }
+  },
+  "speechbrain": {
+    "id": "speechbrain",
+    "name": "SpeechBrain",
+    "type": "open_source_org",
+    "country": "CA",
+    "website": "https://speechbrain.github.io",
+    "description": {
+      "en": "Open-source PyTorch speech toolkit offering pre-trained models for ASR, speaker recognition, enhancement, and separation.",
+      "uk": "Відкрита екосистема обробки мовлення з готовими моделями для ASR, ідентифікації дикторів і шумозаглушення."
+    }
+  },
+  "espnet": {
+    "id": "espnet",
+    "name": "ESPnet",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://espnet.github.io/espnet/",
+    "description": {
+      "en": "End-to-end speech processing toolkit led by CMU and international researchers covering ASR, TTS, and speech translation.",
+      "uk": "Міжнародна відкрита спільнота обробки мовлення (під егідою CMU), що випускає моделі ASR, TTS і перекладу голосу."
+    }
+  },
+  "jina": {
+    "id": "jina",
+    "name": "Jina AI",
+    "type": "company",
+    "country": "DE",
+    "website": "https://jina.ai",
+    "description": {
+      "en": "Search foundation AI company building multilingual Jina Embeddings, Jina Reranker, Jina-CLIP, and ReaderLM models.",
+      "uk": "Німецька компанія пошукового ШІ, розробник багатомовних ембедингів Jina Embeddings, Jina Reranker і ReaderLM."
+    }
+  },
+  "voyage": {
+    "id": "voyage",
+    "name": "Voyage AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.voyageai.com",
+    "description": {
+      "en": "Retrieval specialist (acquired by MongoDB) creating top-ranked Voyage embeddings and rerankers for code, law, and finance.",
+      "uk": "Спеціаліст із пошуку та RAG (у складі MongoDB), автор високоточних ембедингів і реранкерів Voyage."
+    }
+  },
+  "nomic": {
+    "id": "nomic",
+    "name": "Nomic AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.nomic.ai",
+    "description": {
+      "en": "Open-data AI company behind GPT4All and the long-context open-source Nomic Embed text and vision models.",
+      "uk": "Компанія відкритого ШІ, творець застосунку GPT4All та популярних відкритих ембедингів Nomic Embed."
+    }
+  },
+  "mixedbread": {
+    "id": "mixedbread",
+    "name": "Mixedbread",
+    "type": "company",
+    "country": "DE",
+    "website": "https://www.mixedbread.com",
+    "description": {
+      "en": "Search and retrieval AI company releasing Apache-2.0 mxbai-embed, mxbai-rerank, and Wholembed multimodal retrieval models.",
+      "uk": "Компанія пошукового ШІ, автор відкритих (Apache-2.0) моделей ембедингів mxbai-embed та реранкерів mxbai-rerank."
+    }
+  },
+  "helsinki-nlp": {
+    "id": "helsinki-nlp",
+    "name": "Helsinki-NLP",
+    "type": "lab",
+    "country": "FI",
+    "website": "https://blogs.helsinki.fi/language-technology/",
+    "description": {
+      "en": "University of Helsinki NLP group maintaining over 1,000 lightweight open-source OPUS-MT translation models including Ukrainian pairs.",
+      "uk": "Група NLP Гельсінського університету, творець понад 1 000 легких відкритих моделей перекладу OPUS-MT, включно з українською."
+    }
+  },
+  "sentence-transformers": {
+    "id": "sentence-transformers",
+    "name": "Sentence Transformers (UKP Lab)",
+    "type": "open_source_org",
+    "country": "DE",
+    "website": "https://sbert.net",
+    "description": {
+      "en": "Widely used embedding and cross-encoder project originating at TU Darmstadt, home to all-MiniLM, all-mpnet, and MS-MARCO rerankers.",
+      "uk": "Популярний відкритий проєкт ембедингів і реранкерів (all-MiniLM, all-mpnet, MS-MARCO), заснований у TU Darmstadt."
+    }
+  },
+  "ultralytics": {
+    "id": "ultralytics",
+    "name": "Ultralytics",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.ultralytics.com",
+    "description": {
+      "en": "Computer vision company maintaining the real-time YOLOv8, YOLO11, and YOLO12 object detection and segmentation families.",
+      "uk": "Компанія комп'ютерного зору, розробник швидких моделей виявлення та сегментації об'єктів YOLOv8, YOLO11 і YOLO12."
+    }
+  },
+  "idea-research": {
+    "id": "idea-research",
+    "name": "IDEA Research",
+    "type": "lab",
+    "country": "CN",
+    "website": "https://www.idea.edu.cn",
+    "description": {
+      "en": "Computer vision lab behind open-vocabulary Grounding DINO object detection and Recognize Anything (RAM).",
+      "uk": "Дослідницька лабораторія комп'ютерного зору, автор відкритого детектора Grounding DINO та моделі RAM."
+    }
+  },
+  "depth-anything": {
+    "id": "depth-anything",
+    "name": "Depth Anything",
+    "type": "lab",
+    "country": "HK",
+    "website": "https://depth-anything-v2.github.io",
+    "description": {
+      "en": "Research team from HKU and TikTok releasing the state-of-the-art open Depth Anything V1 and V2 monocular depth estimators.",
+      "uk": "Дослідницька команда HKU, автор провідних відкритих моделей оцінки глибини зображення Depth Anything V1 та V2."
+    }
+  },
+  "birefnet": {
+    "id": "birefnet",
+    "name": "BiRefNet (ZhengPeng7)",
+    "type": "community",
+    "country": "CN",
+    "website": "https://github.com/ZhengPeng7/BiRefNet",
+    "description": {
+      "en": "Open-source computer vision project producing high-resolution dichotomous segmentation and background removal models.",
+      "uk": "Відкритий проєкт комп'ютерного зору, автор високоточних моделей сегментації та видалення фону BiRefNet."
+    }
+  },
+  "datalab": {
+    "id": "datalab",
+    "name": "Datalab (Surya / Marker)",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.datalab.to",
+    "description": {
+      "en": "Document AI company behind the open-source Surya multilingual OCR, layout analysis, and Marker PDF-to-Markdown tools.",
+      "uk": "Компанія аналізу документів, розробник відкритої багатомовної OCR-моделі Surya та конвертера PDF Marker."
+    }
+  },
+  "moondream": {
+    "id": "moondream",
+    "name": "Moondream",
+    "type": "company",
+    "country": "US",
+    "website": "https://moondream.ai",
+    "description": {
+      "en": "Tiny vision-language model studio building Apache-2.0 Moondream models that run vision understanding on edge hardware.",
+      "uk": "Студія компактних зорових моделей, автор відкритої Apache-2.0 VLM-моделі Moondream для локального запуску."
+    }
+  },
+  "rednote": {
+    "id": "rednote",
+    "name": "RedNote (HiLab)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://github.com/rednote-hilab",
+    "description": {
+      "en": "AI research team at Xiaohongshu releasing open models including dots.ocr, dots.llm, and InstantID.",
+      "uk": "Дослідницька команда Xiaohongshu (HiLab), автор відкритих моделей dots.ocr, dots.llm та InstantID."
+    }
+  },
+  "lakera": {
+    "id": "lakera",
+    "name": "Lakera",
+    "type": "company",
+    "country": "CH",
+    "website": "https://www.lakera.ai",
+    "description": {
+      "en": "Swiss AI security company developing real-time prompt-injection detection and LLM guardrail models.",
+      "uk": "Швейцарська компанія безпеки ШІ, розробник моделей захисту від prompt-ін'єкцій та LLM-фільтрів."
+    }
+  },
+  "protectai": {
+    "id": "protectai",
+    "name": "Protect AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://protectai.com",
+    "description": {
+      "en": "AI security vendor releasing popular open-source DeBERTa prompt-injection classifiers and model-scanning tools.",
+      "uk": "Компанія кібербезпеки ШІ, автор популярних відкритих DeBERTa-детекторів prompt-ін'єкцій."
+    }
+  },
+  "deepl": {
+    "id": "deepl",
+    "name": "DeepL",
+    "type": "company",
+    "country": "DE",
+    "website": "https://www.deepl.com",
+    "description": {
+      "en": "German language AI company specializing in nuanced neural machine translation across European and global languages.",
+      "uk": "Німецька компанія мовного ШІ, відома високоточним нейромережевим перекладом, зокрема українською мовою."
+    }
+  },
+  "unbabel": {
+    "id": "unbabel",
+    "name": "Unbabel (Tower)",
+    "type": "company",
+    "country": "PT",
+    "website": "https://unbabel.com",
+    "description": {
+      "en": "Language operations company creator of the open-weight Tower translation LLMs and COMET translation quality metrics.",
+      "uk": "Португальська компанія перекладу, автор відкритих перекладацьких LLM Tower та метрики якості COMET."
+    }
+  },
+  "huggingface": {
+    "id": "huggingface",
+    "name": "Hugging Face",
+    "type": "company",
+    "country": "US",
+    "website": "https://huggingface.co",
+    "description": {
+      "en": "Central open-source AI platform also creating SmolLM, SmolVLM, Idefics, Zephyr, and foundational ML libraries.",
+      "uk": "Головна відкрита платформа моделей ШІ, а також розробник компактних моделей SmolLM, SmolVLM, Idefics і Zephyr."
+    }
+  },
+  "timm": {
+    "id": "timm",
+    "name": "PyTorch Image Models (timm)",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://huggingface.co/timm",
+    "description": {
+      "en": "Premier open-source computer vision model hub providing hundreds of pre-trained ConvNeXt, ViT, EVA, and SigLIP backbones.",
+      "uk": "Найбільша відкрита колекція моделей комп'ютерного зору на PyTorch: ConvNeXt, ViT, EVA, ResNet і SigLIP."
+    }
+  },
+  "allenai": {
+    "id": "allenai",
+    "name": "Allen Institute for AI (Ai2)",
+    "type": "lab",
+    "country": "US",
+    "website": "https://allenai.org",
+    "description": {
+      "en": "Non-profit research institute publishing fully open models, data, and training code including OLMo, Molmo, Tulu, and olmOCR.",
+      "uk": "Некомерційний інститут ШІ, який публікує повністю відкриті моделі, датасети та код: OLMo, Molmo, Tulu й olmOCR."
+    }
+  },
+  "eleutherai": {
+    "id": "eleutherai",
+    "name": "EleutherAI",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://www.eleuther.ai",
+    "description": {
+      "en": "Non-profit grassroots AI research institute behind Pythia, GPT-NeoX, GPT-J, and the lm-evaluation-harness.",
+      "uk": "Некомерційна дослідницька організація відкритого ШІ, автор серій Pythia, GPT-NeoX, GPT-J та бенчмарків оцінювання."
+    }
+  },
+  "bigscience": {
+    "id": "bigscience",
+    "name": "BigScience",
+    "type": "open_source_org",
+    "country": "FR",
+    "website": "https://bigscience.huggingface.co",
+    "description": {
+      "en": "International open-science research workshop that trained the multilingual BLOOM 176B model and T0 instruction models.",
+      "uk": "Міжнародна наукова ініціатива, яка створила відкриту багатомовну модель BLOOM 176B та серію T0."
+    }
+  },
+  "bigcode": {
+    "id": "bigcode",
+    "name": "BigCode",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://www.bigcode-project.org",
+    "description": {
+      "en": "Open scientific collaboration led by Hugging Face and ServiceNow behind the StarCoder and StarCoder2 code LLMs.",
+      "uk": "Відкрита наукова колаборація Hugging Face і ServiceNow, розробники кодових моделей StarCoder і StarCoder2."
+    }
+  },
+  "laion": {
+    "id": "laion",
+    "name": "LAION",
+    "type": "open_source_org",
+    "country": "DE",
+    "website": "https://laion.ai",
+    "description": {
+      "en": "German non-profit open AI collective releasing OpenCLIP vision encoders, CLAP audio-text models, and open datasets.",
+      "uk": "Німецька некомерційна спільнота відкритого ШІ, автор моделей OpenCLIP, аудіомоделей CLAP і відкритих датасетів."
+    }
+  },
+  "lmsys": {
+    "id": "lmsys",
+    "name": "LMSYS Org",
+    "type": "lab",
+    "country": "US",
+    "website": "https://lmsys.org",
+    "description": {
+      "en": "Open research organization founded at UC Berkeley known for Vicuna, SGLang, and Chatbot Arena evaluations.",
+      "uk": "Відкрита дослідницька організація з UC Berkeley, відома моделями Vicuna, рушієм SGLang та ареною оцінювання LLM."
+    }
+  },
+  "answerdotai": {
+    "id": "answerdotai",
+    "name": "Answer.AI",
+    "type": "lab",
+    "country": "US",
+    "website": "https://www.answer.ai",
+    "description": {
+      "en": "Applied AI R&D lab co-developing ModernBERT, JaColBERT, and efficient open-source retrieval and NLP models.",
+      "uk": "Прикладна дослідницька лабораторія, співрозробник ModernBERT і швидких відкритих моделей пошуку та NLP."
+    }
+  },
+  "rwkv": {
+    "id": "rwkv",
+    "name": "RWKV Foundation (BlinkDL)",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://www.rwkv.com",
+    "description": {
+      "en": "Linux Foundation AI open-source project developing linear-complexity RNN language models with constant memory inference.",
+      "uk": "Відкритий проєкт під егідою Linux Foundation AI, що розвиває лінійні RNN-моделі RWKV із постійним споживанням пам'яті."
+    }
+  },
+  "cognitivecomputations": {
+    "id": "cognitivecomputations",
+    "name": "Cognitive Computations",
+    "type": "community",
+    "country": "US",
+    "website": "https://erichartford.com",
+    "description": {
+      "en": "Open-source community lab created by Eric Hartford famous for the uncensored Dolphin instruction-tuned LLM series.",
+      "uk": "Відкрита спільнота Еріка Гартфорда, відома популярним сімейством донавчених моделей без цензури Dolphin."
+    }
+  },
+  "cardiffnlp": {
+    "id": "cardiffnlp",
+    "name": "Cardiff NLP",
+    "type": "lab",
+    "country": "GB",
+    "website": "https://cardiffnlp.github.io",
+    "description": {
+      "en": "Cardiff University NLP research group known for widely deployed Twitter-RoBERTa sentiment and social-media classifiers.",
+      "uk": "Дослідницька група NLP Кардіффського університету, автор популярних класифікаторів тональності Twitter-RoBERTa."
+    }
+  },
+  "prosus": {
+    "id": "prosus",
+    "name": "Prosus AI",
+    "type": "company",
+    "country": "NL",
+    "website": "https://www.prosus.com",
+    "description": {
+      "en": "Global technology investor's AI lab best known for the open-source FinBERT financial sentiment classification model.",
+      "uk": "AI-лабораторія компанії Prosus, відома відкритою моделлю аналізу фінансової тональності FinBERT."
+    }
+  },
+  "openrouter": {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://openrouter.ai",
+    "description": {
+      "en": "Unified cloud API marketplace routing requests across hundreds of proprietary and open-weight AI models.",
+      "uk": "Єдиний хмарний API-маршрутизатор для доступу до сотень комерційних і відкритих AI-моделей."
+    }
+  },
+  "together": {
+    "id": "together",
+    "name": "Together AI",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://www.together.ai",
+    "description": {
+      "en": "Open-source inference cloud and research team behind RedPajama datasets and StripedHyena architectures.",
+      "uk": "Хмарна платформа інференсу відкритих моделей і дослідницька команда, автор RedPajama та StripedHyena."
+    }
+  },
+  "fireworks": {
+    "id": "fireworks",
+    "name": "Fireworks AI",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://fireworks.ai",
+    "description": {
+      "en": "Low-latency compound AI inference cloud also releasing open FireFunction tool-calling models.",
+      "uk": "Швидка хмарна платформа інференсу з низькою затримкою, також автор відкритих моделей FireFunction."
+    }
+  },
+  "groq": {
+    "id": "groq",
+    "name": "Groq",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://groq.com",
+    "description": {
+      "en": "Custom LPU inference provider delivering ultra-fast token generation for open-weight LLMs and Whisper audio models.",
+      "uk": "Провайдер надшвидкого інференсу на власних LPU-чипах для відкритих LLM і моделей Whisper."
+    }
+  },
+  "cerebras": {
+    "id": "cerebras",
+    "name": "Cerebras",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.cerebras.ai",
+    "description": {
+      "en": "Wafer-Scale Engine AI hardware and ultra-fast cloud inference company also releasing open Cerebras-GPT and BTLM models.",
+      "uk": "Творець чипів Wafer-Scale Engine та надшвидкого хмарного інференсу, а також відкритих моделей Cerebras-GPT і BTLM."
+    }
+  },
+  "sambanova": {
+    "id": "sambanova",
+    "name": "SambaNova Systems",
+    "type": "company",
+    "country": "US",
+    "website": "https://sambanova.ai",
+    "description": {
+      "en": "AI chip and cloud inference company serving high-speed open models and multilingual SambaLingo checkpoints.",
+      "uk": "Компанія спеціалізованих AI-прискорювачів RDU, швидкого хмарного інференсу та багатомовних моделей SambaLingo."
+    }
+  },
+  "deepinfra": {
+    "id": "deepinfra",
+    "name": "DeepInfra",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://deepinfra.com",
+    "description": {
+      "en": "Serverless pay-per-token inference platform hosting open-weight LLMs, embeddings, rerankers, and media models.",
+      "uk": "Безсерверна платформа інференсу відкритих LLM, ембедингів, реранкерів і медіамоделей з оплатою за використання."
+    }
+  },
+  "replicate": {
+    "id": "replicate",
+    "name": "Replicate",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://replicate.com",
+    "description": {
+      "en": "Developer cloud API platform hosting thousands of open-source image, video, audio, 3D, and language models.",
+      "uk": "Хмарна API-платформа для запуску тисяч відкритих моделей генерації зображень, відео, аудіо, 3D і тексту."
+    }
+  },
+  "cloudflare": {
+    "id": "cloudflare",
+    "name": "Cloudflare Workers AI",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://developers.cloudflare.com/workers-ai/",
+    "description": {
+      "en": "Global edge network providing serverless GPU inference for open-weight AI models close to end users.",
+      "uk": "Глобальна edge-мережа із безсерверним GPU-інференсом відкритих AI-моделей на периферії."
+    }
+  },
+  "h2o": {
+    "id": "h2o",
+    "name": "H2O.ai",
+    "type": "company",
+    "country": "US",
+    "website": "https://h2o.ai",
+    "description": {
+      "en": "Enterprise AI and AutoML company releasing Apache-2.0 H2O-Danube compact LLMs and H2OVL document vision models.",
+      "uk": "Компанія корпоративного ШІ та AutoML, розробник компактних відкритих моделей H2O-Danube та H2OVL (Apache-2.0)."
+    }
+  },
+  "mbzuai": {
+    "id": "mbzuai",
+    "name": "MBZUAI",
+    "type": "lab",
+    "country": "AE",
+    "website": "https://mbzuai.ac.ae",
+    "description": {
+      "en": "Mohamed bin Zayed University of Artificial Intelligence releasing open K2 foundation models and multimodal research.",
+      "uk": "Університет штучного інтелекту в Абу-Дабі (MBZUAI), творець відкритих базових моделей K2 та мультимодальних досліджень."
+    }
+  },
+  "stanford": {
+    "id": "stanford",
+    "name": "Stanford University",
+    "type": "lab",
+    "country": "US",
+    "website": "https://hai.stanford.edu",
+    "description": {
+      "en": "Academic AI research pioneer behind Stanford Alpaca, BioMedLM, DSPy, and Stanford NLP models.",
+      "uk": "Один із провідних університетів світу у сфері ШІ, автор проєктів Alpaca, BioMedLM і моделей Stanford NLP."
+    }
+  },
+  "mit": {
+    "id": "mit",
+    "name": "MIT",
+    "type": "lab",
+    "country": "US",
+    "website": "https://www.csail.mit.edu",
+    "description": {
+      "en": "Massachusetts Institute of Technology research labs publishing Audio Spectrogram Transformer (AST) and vision models.",
+      "uk": "Дослідницькі лабораторії MIT, автори аудіомоделей AST (Audio Spectrogram Transformer) та моделей комп'ютерного зору."
+    }
+  },
+  "cmu": {
+    "id": "cmu",
+    "name": "Carnegie Mellon University",
+    "type": "lab",
+    "country": "US",
+    "website": "https://www.lti.cs.cmu.edu",
+    "description": {
+      "en": "Leading NLP, speech, and robotics university lab behind OpenHands coding agents and multilingual speech models.",
+      "uk": "Провідний університет у галузі NLP, мовлення та робототехніки, розробник агентів OpenHands і мовленнєвих моделей."
+    }
+  },
+  "eth-zurich": {
+    "id": "eth-zurich",
+    "name": "ETH Zurich",
+    "type": "lab",
+    "country": "CH",
+    "website": "https://ai.ethz.ch",
+    "description": {
+      "en": "Swiss technical university behind the Marigold diffusion depth estimation model and the open Swiss AI initiative.",
+      "uk": "Швейцарський технічний університет, автор дифузійної моделі оцінки глибини Marigold та ініціативи Swiss AI."
+    }
+  },
+  "rakuten": {
+    "id": "rakuten",
+    "name": "Rakuten",
+    "type": "company",
+    "country": "JP",
+    "website": "https://ai.rakuten.com",
+    "description": {
+      "en": "Japanese technology group releasing open-weight Japanese-English RakutenAI language and MoE models.",
+      "uk": "Японська технологічна корпорація, розробник відкритих японсько-англійських мовних моделей RakutenAI."
+    }
+  },
+  "ai-forever": {
+    "id": "ai-forever",
+    "name": "AI Forever",
+    "type": "lab",
+    "country": "RU",
+    "website": "https://huggingface.co/ai-forever",
+    "description": {
+      "en": "Research organization publishing open Cyrillic NLP encoders, ruT5, and the Kandinsky diffusion image models.",
+      "uk": "Дослідницька група, що публікує відкриті енкодери, моделі ruT5 та дифузійні моделі Kandinsky."
+    }
+  },
+  "speakleash": {
+    "id": "speakleash",
+    "name": "SpeakLeash (Bielik)",
+    "type": "open_source_org",
+    "country": "PL",
+    "website": "https://bielik.ai",
+    "description": {
+      "en": "Polish open-science foundation creating the Bielik family of open-weight Polish and Central European LLMs.",
+      "uk": "Польська відкрита наукова спільнота, творець сімейства відкритих мовних моделей Bielik."
+    }
+  },
+  "lang-uk": {
+    "id": "lang-uk",
+    "name": "lang-uk",
+    "type": "open_source_org",
+    "country": "UA",
+    "website": "https://lang.org.ua",
+    "description": {
+      "en": "Ukrainian open-source NLP community building corpora, tokenizers, embeddings, and language models for Ukrainian.",
+      "uk": "Українська open-source NLP-спільнота, що створює корпуси, токенізатори, ембединги та мовні моделі для української мови."
+    }
+  },
+  "aionlabs": {
+    "id": "aionlabs",
+    "name": "Aion Labs",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.aionlabs.ai",
+    "description": {
+      "en": "Specialized LLM developer creating the Aion long-context creative writing and roleplay language models.",
+      "uk": "Спеціалізована AI-лабораторія, розробник моделей Aion із довгим контекстом для креативного письма та діалогів."
+    }
+  },
+  "deepcogito": {
+    "id": "deepcogito",
+    "name": "Deep Cogito",
+    "type": "lab",
+    "country": "US",
+    "website": "https://www.deepcogito.com",
+    "description": {
+      "en": "Open-source AI research lab building hybrid-reasoning Cogito language models using iterated distillation and amplification.",
+      "uk": "Відкрита дослідницька AI-лабораторія, розробник гібридних моделей міркувань Cogito."
+    }
+  },
+  "skywork": {
+    "id": "skywork",
+    "name": "Skywork AI (Kunlun)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://www.skywork.ai",
+    "description": {
+      "en": "Kunlun Tech's AI lab releasing open Skywork-Reward models, SkyReels video generators, and Skywork-OR1 reasoning models.",
+      "uk": "AI-лабораторія Kunlun Tech, автор відкритих reward-моделей Skywork, відеогенератора SkyReels та моделей міркувань Skywork-OR1."
+    }
+  },
+  "bilibili": {
+    "id": "bilibili",
+    "name": "Bilibili (IndexTeam)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://github.com/index-tts",
+    "description": {
+      "en": "Digital media platform releasing high-expressiveness open-source speech synthesis models such as IndexTTS.",
+      "uk": "Медіаплатформа, дослідницька команда якої (IndexTeam) випускає відкриті виразні TTS-моделі IndexTTS."
+    }
+  },
+  "krea": {
+    "id": "krea",
+    "name": "Krea AI",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.krea.ai",
+    "description": {
+      "en": "Real-time generative visual studio co-developing aesthetic open-weight image models such as FLUX.1 Krea dev.",
+      "uk": "Студія візуального ШІ реального часу, співавтор фотореалістичних відкритих моделей на кшталт FLUX.1 Krea dev."
+    }
+  },
+  "hedra": {
+    "id": "hedra",
+    "name": "Hedra",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.hedra.com",
+    "description": {
+      "en": "Generative media studio building Character-3 expressive talking-avatar and audio-driven video models.",
+      "uk": "Студія генеративного медіа, розробник моделей Character-3 для створення реалістичних відеоаватарів за аудіо."
+    }
+  },
+  "haiper": {
+    "id": "haiper",
+    "name": "Haiper",
+    "type": "company",
+    "country": "GB",
+    "website": "https://haiper.ai",
+    "description": {
+      "en": "UK generative video AI lab founded by former DeepMind researchers building fast text-to-video and image-to-video models.",
+      "uk": "Британська лабораторія генеративного відео від ексдослідників DeepMind, автор моделей Haiper Video."
+    }
+  },
+  "kakao": {
+    "id": "kakao",
+    "name": "Kakao",
+    "type": "company",
+    "country": "KR",
+    "website": "https://www.kakaocorp.com",
+    "description": {
+      "en": "South Korean tech company releasing open-weight Kanana Korean-English language and multimodal models.",
+      "uk": "Південнокорейська технологічна компанія, розробник відкритих мовних і мультимодальних моделей Kanana."
+    }
+  },
+  "yandex": {
+    "id": "yandex",
+    "name": "Yandex",
+    "type": "company",
+    "country": "RU",
+    "website": "https://yandex.cloud",
+    "description": {
+      "en": "Technology company developing the YandexGPT language model family and YandexART image generation models.",
+      "uk": "Технологічна компанія, розробник мовних моделей YandexGPT та генератора зображень YandexART."
+    }
+  },
+  "poolside": {
+    "id": "poolside",
+    "name": "Poolside",
+    "type": "company",
+    "country": "US",
+    "website": "https://poolside.ai",
+    "description": {
+      "en": "AI software engineering company training Malibu and Point coding models via reinforcement learning from code execution.",
+      "uk": "Компанія ШІ для розробки ПЗ, що навчає спеціалізовані кодові моделі Malibu та Point."
+    }
+  },
+  "nebius": {
+    "id": "nebius",
+    "name": "Nebius AI",
+    "type": "cloud_host",
+    "country": "NL",
+    "website": "https://nebius.com",
+    "description": {
+      "en": "European AI cloud infrastructure provider hosting fast serverless endpoints for frontier open-weight models.",
+      "uk": "Європейський хмарний AI-провайдер із Нідерландів, що надає швидкий API-інференс відкритих моделей."
+    }
+  },
+  "novita": {
+    "id": "novita",
+    "name": "Novita AI",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://novita.ai",
+    "description": {
+      "en": "Serverless GPU cloud offering low-cost API hosting for open-weight LLMs, image diffusion, and video models.",
+      "uk": "Безсерверна GPU-хмара з доступним API для відкритих LLM, дифузійних моделей і генерації відео."
+    }
+  },
+  "hyperbolic": {
+    "id": "hyperbolic",
+    "name": "Hyperbolic",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://hyperbolic.xyz",
+    "description": {
+      "en": "Open-access AI inference cloud serving verifiable high-throughput open-weight LLM, vision, and audio endpoints.",
+      "uk": "Хмарна платформа швидкого інференсу відкритих LLM, зорових і аудіомоделей."
+    }
+  },
+  "baseten": {
+    "id": "baseten",
+    "name": "Baseten",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://www.baseten.co",
+    "description": {
+      "en": "Production ML inference platform powering dedicated and serverless deployments of open-weight models.",
+      "uk": "Продакшн-платформа інференсу ML для виділеного й безсерверного розгортання відкритих моделей."
+    }
+  },
+  "modal": {
+    "id": "modal",
+    "name": "Modal",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://modal.com",
+    "description": {
+      "en": "Serverless cloud compute platform widely used for running custom GPU inference, fine-tuning, and generative pipelines.",
+      "uk": "Безсерверна хмарна GPU-платформа для швидкого запуску інференсу, донавчання та генеративних пайплайнів."
+    }
+  },
+  "venice": {
+    "id": "venice",
+    "name": "Venice AI",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://venice.ai",
+    "description": {
+      "en": "Privacy-first AI platform offering uncensored open-weight model inference and web access without prompt logging.",
+      "uk": "Орієнтована на приватність AI-платформа для інференсу відкритих і нецензурованих моделей без логування запитів."
+    }
+  },
+  "cursor": {
+    "id": "cursor",
+    "name": "Cursor",
+    "type": "company",
+    "country": "US",
+    "website": "https://cursor.com",
+    "description": {
+      "en": "AI-native code editor company developing specialized fast-autocomplete Tab and Composer software engineering models.",
+      "uk": "Розробник AI-редактора коду Cursor і спеціалізованих швидких моделей автодоповнення та редагування коду."
+    }
+  },
+  "canva": {
+    "id": "canva",
+    "name": "Canva (Leonardo.Ai)",
+    "type": "company",
+    "country": "AU",
+    "website": "https://www.canva.com",
+    "description": {
+      "en": "Australian visual design platform (including Leonardo.Ai) offering Phoenix image generation and design AI tools.",
+      "uk": "Австралійська дизайн-платформа (разом із Leonardo.Ai), розробник генеративних моделей Phoenix для графіки й дизайну."
+    }
+  },
+  "mozilla": {
+    "id": "mozilla",
+    "name": "Mozilla.ai",
+    "type": "open_source_org",
+    "country": "US",
+    "website": "https://www.mozilla.ai",
+    "description": {
+      "en": "Open-source trustworthy AI organization behind llamafile, Common Voice, and local browser-first AI tooling.",
+      "uk": "Відкрита організація надійного ШІ, автор llamafile, відкритих голосових датасетів Common Voice і локальних інструментів."
+    }
+  },
+  "sony": {
+    "id": "sony",
+    "name": "Sony AI",
+    "type": "company",
+    "country": "JP",
+    "website": "https://ai.sony",
+    "description": {
+      "en": "Sony's AI research division developing music, audio, imaging, and gaming intelligence models.",
+      "uk": "Дослідницький підрозділ Sony, що створює AI-моделі для музики, аудіо, зображень та ігрової індустрії."
+    }
+  },
+  "oracle": {
+    "id": "oracle",
+    "name": "Oracle",
+    "type": "cloud_host",
+    "country": "US",
+    "website": "https://www.oracle.com/artificial-intelligence/",
+    "description": {
+      "en": "Enterprise cloud provider offering OCI Generative AI hosting for frontier and open-weight enterprise models.",
+      "uk": "Корпоративний хмарний провайдер, що надає сервіс OCI Generative AI для бізнес-моделей."
+    }
+  },
+  "topazlabs": {
+    "id": "topazlabs",
+    "name": "Topaz Labs",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.topazlabs.com",
+    "description": {
+      "en": "Image and video enhancement company known for professional super-resolution, denoising, and restoration AI models.",
+      "uk": "Компанія покращення фото й відео, відома професійними моделями апскейлу, шумозаглушення та реставрації."
+    }
+  },
+  "prunaai": {
+    "id": "prunaai",
+    "name": "Pruna AI",
+    "type": "company",
+    "country": "DE",
+    "website": "https://www.pruna.ai",
+    "description": {
+      "en": "European AI efficiency company building model-compression engines and ultra-fast optimized diffusion and video endpoints.",
+      "uk": "Європейська компанія оптимізації ШІ, автор рушіїв стиснення та надшвидких дифузійних моделей."
+    }
+  },
+  "brave": {
+    "id": "brave",
+    "name": "Brave",
+    "type": "company",
+    "country": "US",
+    "website": "https://brave.com/search/api/",
+    "description": {
+      "en": "Privacy-focused browser and independent search index provider powering AI grounding and answer-generation APIs.",
+      "uk": "Розробник браузера та незалежного пошукового індексу Brave Search API для вебпошуку AI-агентів."
+    }
+  },
+  "exa": {
+    "id": "exa",
+    "name": "Exa",
+    "type": "company",
+    "country": "US",
+    "website": "https://exa.ai",
+    "description": {
+      "en": "AI-native neural web search engine built specifically for LLM grounding, RAG retrieval, and research agents.",
+      "uk": "Нейромережевий вебпошук нового покоління, створений спеціально для LLM, RAG та дослідницьких агентів."
+    }
+  },
+  "tavily": {
+    "id": "tavily",
+    "name": "Tavily",
+    "type": "company",
+    "country": "US",
+    "website": "https://tavily.com",
+    "description": {
+      "en": "Real-time search API infrastructure optimized for autonomous AI agents and retrieval-augmented generation.",
+      "uk": "Пошукова API-інфраструктура реального часу, оптимізована для автономних AI-агентів і RAG."
+    }
+  },
+  "humain": {
+    "id": "humain",
+    "name": "HUMAIN",
+    "type": "company",
+    "country": "SA",
+    "website": "https://www.humain.ai",
+    "description": {
+      "en": "Saudi AI company developing the ALLaM Arabic-English foundation models and sovereign regional AI infrastructure.",
+      "uk": "AI-компанія із Саудівської Аравії, розробник двомовних базових моделей ALLaM."
+    }
+  },
+  "qihoo360": {
+    "id": "qihoo360",
+    "name": "360 AI (Zhinao)",
+    "type": "company",
+    "country": "CN",
+    "website": "https://ai.360.com",
+    "description": {
+      "en": "Cybersecurity and internet company releasing the Zhinao language and security-focused AI models.",
+      "uk": "Технологічна компанія, розробник мовних і безпекових моделей лінійки Zhinao."
+    }
+  },
+  "novelai": {
+    "id": "novelai",
+    "name": "NovelAI (Anlatan)",
+    "type": "company",
+    "country": "US",
+    "website": "https://novelai.net",
+    "description": {
+      "en": "Creative AI platform specializing in anime illustration diffusion models and storytelling language models.",
+      "uk": "Креативна AI-платформа, відома спеціалізованими дифузійними моделями для аніме-ілюстрацій та сторітелінгу."
+    }
+  },
+  "morph": {
+    "id": "morph",
+    "name": "Morph",
+    "type": "company",
+    "country": "US",
+    "website": "https://morphllm.com",
+    "description": {
+      "en": "Developer tooling AI company building ultra-fast specialized code-apply and diff-merging models.",
+      "uk": "Компанія інструментів для розробників, автор надшвидких моделей застосування патчів і редагування коду."
+    }
+  },
+  "relace": {
+    "id": "relace",
+    "name": "Relace",
+    "type": "company",
+    "country": "US",
+    "website": "https://www.relace.ai",
+    "description": {
+      "en": "Code-agent infrastructure startup building specialized fast-apply and codebase retrieval models.",
+      "uk": "Стартап інфраструктури для кодових агентів, розробник швидких моделей редагування та пошуку по кодовій базі."
+    }
+  },
+  "sao10k": {
+    "id": "sao10k",
+    "name": "Sao10K",
+    "type": "community",
+    "country": null,
+    "website": "https://huggingface.co/Sao10K",
+    "description": {
+      "en": "Well-known independent open-weight fine-tuner behind the Euryale, Lunaris, and Hanami creative writing LLMs.",
+      "uk": "Відомий незалежний автор відкритих донавчань LLM для креативного письма та рольових діалогів (Euryale, Lunaris)."
+    }
+  },
+  "anthracite": {
+    "id": "anthracite",
+    "name": "Anthracite",
+    "type": "community",
+    "country": null,
+    "website": "https://huggingface.co/anthracite-org",
+    "description": {
+      "en": "Open-source community collective creating the Magnum series of literary and roleplay fine-tuned language models.",
+      "uk": "Відкрита спільнота, творець серії літературних і рольових донавчених мовних моделей Magnum."
+    }
+  },
+  "gryphe": {
+    "id": "gryphe",
+    "name": "Gryphe",
+    "type": "community",
+    "country": null,
+    "website": "https://huggingface.co/Gryphe",
+    "description": {
+      "en": "Independent open-source model creator behind the popular MythoMax storytelling and conversational fine-tunes.",
+      "uk": "Незалежний автор відкритих моделей, відомий популярною серією MythoMax для сторітелінгу та діалогів."
+    }
+  },
+  "thedrummer": {
+    "id": "thedrummer",
+    "name": "TheDrummer",
+    "type": "community",
+    "country": null,
+    "website": "https://huggingface.co/TheDrummer",
+    "description": {
+      "en": "Independent community fine-tuner producing popular Rocinante, Cydonia, and UnslopNemo creative LLMs.",
+      "uk": "Незалежний автор спільноти, творець популярних креативних моделей Rocinante, Cydonia та UnslopNemo."
+    }
+  },
+  "alpindale": {
+    "id": "alpindale",
+    "name": "Alpindale",
+    "type": "community",
+    "country": null,
+    "website": "https://huggingface.co/alpindale",
+    "description": {
+      "en": "Independent open-weight researcher known for Goliath-120B and community language model merges.",
+      "uk": "Незалежний дослідник відкритих моделей, відомий моделлю Goliath-120B і спільнотними об'єднаннями ваг."
+    }
+  },
+  "community": {
+    "id": "community",
+    "name": "Open-Source Community",
+    "type": "community",
+    "country": null,
+    "website": "https://huggingface.co",
+    "description": {
+      "en": "Independent researchers, universities, and open-source contributors publishing models on Hugging Face and GitHub.",
+      "uk": "Незалежні дослідники та автори відкритої спільноти, які публікують моделі на Hugging Face та GitHub."
+    }
+  }
+}
