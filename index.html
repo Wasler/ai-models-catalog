@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Models Catalog — Static JSON API Demo</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --text: #111827;
+      --muted: #5b6472;
+      --border: #e2e6ec;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --cloud: #0369a1;
+      --cloud-bg: #e0f2fe;
+      --local: #15803d;
+      --local-bg: #dcfce7;
+      --hybrid: #9a3412;
+      --hybrid-bg: #ffedd5;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1116;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --text: #f0f4f8;
+      --muted: #94a3b8;
+      --border: #2a3340;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --cloud: #7dd3fc;
+      --cloud-bg: #0c2d48;
+      --local: #86efac;
+      --local-bg: #0e2e1d;
+      --hybrid: #fdba74;
+      --hybrid-bg: #3b1d0c;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    button, select, input[type="search"] {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+    }
+
+    button { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    button:hover { border-color: var(--accent); }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .segmented { display: inline-flex; background: var(--surface-2); padding: 2px; border-radius: 9px; border: 1px solid var(--border); }
+    .segmented button { border: none; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; }
+    .segmented button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+    .api-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+    .api-box.open { display: block; }
+    .api-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .api-row:last-child { border-bottom: none; }
+    .api-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls .search-col { grid-column: span 2; }
+    @media (max-width: 640px) { .controls .search-col { grid-column: span 1; } }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .field input, .field select { width: 100%; }
+
+    .toolbar-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toolbar-sub .left { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .card-head { display: flex; align-items: flex-start; gap: 11px; }
+    .model-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+    .model-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+    .card-titles { min-width: 0; flex: 1; }
+    .card-name {
+      font-weight: 650;
+      font-size: 14.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-provider {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-provider img { width: 14px; height: 14px; object-fit: contain; flex-shrink: 0; }
+
+    [data-theme="dark"] img.invert-dark { filter: invert(1); }
+
+    .summary {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 35px;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge.mode-cloud { background: var(--cloud-bg); color: var(--cloud); border-color: transparent; }
+    .badge.mode-local { background: var(--local-bg); color: var(--local); border-color: transparent; }
+    .badge.mode-hybrid { background: var(--hybrid-bg); color: var(--hybrid); border-color: transparent; }
+    .badge.price { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .load-more-wrap { text-align: center; margin-top: 20px; }
+    .load-more-wrap button { padding: 9px 22px; font-weight: 600; }
+
+    .status-msg {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Modal */
+    dialog {
+      width: min(760px, calc(100vw - 24px));
+      max-height: calc(100vh - 36px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+    }
+    .modal-body { padding: 16px 18px 20px; overflow: auto; }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .kv {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kv .k { font-size: 11px; color: var(--muted); }
+    .kv .v { font-size: 13px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+
+    .links-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .links-row a {
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .links-row a:hover { text-decoration: underline; }
+
+    pre.json-view {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      max-height: 280px;
+      margin: 8px 0 0;
+    }
+    details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1 id="title">AI Models Catalog</h1>
+        <p id="subtitle">Приклад роботи зі статичним JSON API (3 700 моделей, хмарні / локальні / гібридні)</p>
+      </div>
+      <div class="header-actions">
+        <button id="toggleApiBtn" type="button">API JSON</button>
+        <div class="segmented" aria-label="Language">
+          <button type="button" data-lang="uk" class="active">UK</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button id="themeBtn" type="button">Dark</button>
+      </div>
+    </header>
+
+    <section id="apiBox" class="api-box"></section>
+
+    <section class="controls">
+      <div class="field search-col">
+        <label for="q" data-i18n="search">Пошук</label>
+        <input id="q" type="search" placeholder="GPT, Claude, Qwen, Flux, Whisper, OpenAI..." />
+      </div>
+      <div class="field">
+        <label for="mode" data-i18n="deployment">Тип запуску</label>
+        <select id="mode"></select>
+      </div>
+      <div class="field">
+        <label for="category" data-i18n="category">Категорія задач</label>
+        <select id="category"></select>
+      </div>
+      <div class="field">
+        <label for="hardware" data-i18n="hardware">Потужність ПК</label>
+        <select id="hardware"></select>
+      </div>
+      <div class="field">
+        <label for="pricing" data-i18n="pricing">Вартість</label>
+        <select id="pricing"></select>
+      </div>
+      <div class="field">
+        <label for="sort" data-i18n="sort">Сортування</label>
+        <select id="sort"></select>
+      </div>
+    </section>
+
+    <div class="toolbar-sub">
+      <div class="left">
+        <strong id="counter">Завантаження...</strong>
+        <label class="checkbox-label">
+          <input id="hideDeprecated" type="checkbox" checked />
+          <span data-i18n="hideDeprecated">Сховати застарілі</span>
+        </label>
+        <label class="checkbox-label">
+          <input id="onlyOpenWeight" type="checkbox" />
+          <span data-i18n="onlyOpenWeight">Лише відкриті ваги</span>
+        </label>
+      </div>
+      <button id="resetBtn" type="button" data-i18n="reset">Скинути фільтри</button>
+    </div>
+
+    <main id="grid" class="grid"></main>
+    <div id="status" class="status-msg">Завантаження JSON каталогу...</div>
+    <div id="loadMoreWrap" class="load-more-wrap" style="display:none;">
+      <button id="loadMoreBtn" type="button"></button>
+    </div>
+  </div>
+
+  <dialog id="modal">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <div class="model-icon" id="modalIcon"></div>
+        <div style="min-width:0;">
+          <div id="modalTitle" style="font-weight:700;font-size:16px;"></div>
+          <div id="modalSub" class="card-provider"></div>
+        </div>
+      </div>
+      <button id="closeModal" type="button">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <script>
+    // Works both on GitHub Pages / local http server AND if opened directly via file://
+    const CDN_BASE = "https://cdn.jsdelivr.net/gh/Wasler/ai-models-catalog@main";
+    const API_BASE = location.protocol === "file:" ? CDN_BASE : ".";
+
+    const UI = {
+      uk: {
+        subtitle: "Приклад роботи зі статичним JSON API (хмарні, локальні та гібридні ШІ-моделі)",
+        search: "Пошук",
+        searchPh: "GPT, Claude, Qwen, Flux, Whisper, OpenAI...",
+        deployment: "Тип запуску",
+        category: "Категорія задач",
+        hardware: "Потужність ПК",
+        pricing: "Вартість",
+        sort: "Сортування",
+        all: "Усі",
+        hideDeprecated: "Сховати застарілі",
+        onlyOpenWeight: "Лише відкриті ваги",
+        reset: "Скинути фільтри",
+        showing: (n, total) => `Показано ${n.toLocaleString("uk-UA")} із ${total.toLocaleString("uk-UA")} моделей`,
+        loadMore: (left) => `Показати ще (залишилось ${left})`,
+        empty: "За цими фільтрами нічого не знайдено.",
+        loading: "Завантаження JSON каталогу...",
+        loadingFull: "Підвантаження повної картки з by-category JSON...",
+        copy: "Копіювати",
+        copied: "Скопійовано",
+        rawJson: "Показати сирий JSON з API",
+        params: "Параметри",
+        context: "Контекст",
+        vram: "Мін. VRAM / RAM",
+        license: "Ліцензія",
+        release: "Реліз",
+        downloads: "HF завантажень",
+        price: "Ціна",
+        free: "Безплатно",
+        localFree: "Локально $0",
+        sub: "Підписка",
+        dark: "Темна",
+        light: "Світла",
+      },
+      en: {
+        subtitle: "Minimal demo consuming the static JSON API (cloud, local & hybrid AI models)",
+        search: "Search",
+        searchPh: "GPT, Claude, Qwen, Flux, Whisper, OpenAI...",
+        deployment: "Deployment",
+        category: "Task Category",
+        hardware: "PC Hardware",
+        pricing: "Pricing",
+        sort: "Sort by",
+        all: "All",
+        hideDeprecated: "Hide deprecated",
+        onlyOpenWeight: "Open-weight only",
+        reset: "Reset filters",
+        showing: (n, total) => `Showing ${n.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} models`,
+        loadMore: (left) => `Load more (${left} remaining)`,
+        empty: "No models match these filters.",
+        loading: "Loading JSON catalog...",
+        loadingFull: "Lazy-loading full record from by-category JSON...",
+        copy: "Copy",
+        copied: "Copied",
+        rawJson: "Inspect raw API JSON",
+        params: "Parameters",
+        context: "Context",
+        vram: "Min VRAM / RAM",
+        license: "License",
+        release: "Released",
+        downloads: "HF Downloads",
+        price: "Pricing",
+        free: "Free",
+        localFree: "Local $0",
+        sub: "Subscription",
+        dark: "Dark",
+        light: "Light",
+      },
+    };
+
+    const state = {
+      lang: "uk",
+      theme: "light",
+      filters: null,
+      models: [],
+      filtered: [],
+      shown: 48,
+      categoryCache: new Map(),
+      maps: { cat: {}, hw: {}, mode: {}, price: {} },
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const fmtNum = (n) => {
+      if (n == null) return "—";
+      if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K";
+      return String(n);
+    };
+
+    const fmtParams = (b) => {
+      if (!b) return null;
+      return b < 1 ? `${Math.round(b * 1000)}M` : `${Number(b.toFixed(1))}B`;
+    };
+
+    const fmtPrice = (m) => {
+      const t = UI[state.lang];
+      if (m.pricing_tier === "local_free") return t.localFree;
+      if (m.is_free || m.pricing_tier === "free") return t.free;
+      if (m.input_per_1m != null && m.output_per_1m != null) {
+        return `$${m.input_per_1m} / $${m.output_per_1m} · 1M`;
+      }
+      if (m.per_image != null) return `$${m.per_image} / img`;
+      if (m.per_video_second != null) return `$${m.per_video_second} / s`;
+      if (m.pricing_tier === "subscription") {
+        return m.sort_price_usd ? `${t.sub} $${m.sort_price_usd}/mo` : t.sub;
+      }
+      if (m.sort_price_usd != null && m.sort_price_usd > 0) return `~$${m.sort_price_usd}`;
+      return "—";
+    };
+
+    function assetUrl(relPath) {
+      if (!relPath) return "";
+      if (relPath.startsWith("http")) return relPath;
+      return `${API_BASE}/${relPath.replace(/^\.?\//, "")}`;
+    }
+
+    function renderApiBox() {
+      const base = location.protocol === "file:"
+        ? CDN_BASE
+        : (location.origin + location.pathname.replace(/\/[^/]*$/, ""));
+      const endpoints = [
+        ["Manifest", `${base}/data/manifest.json`],
+        ["Fast Index (3,700 models)", `${base}/data/catalog.index.json`],
+        ["Bilingual Filters (uk/en)", `${base}/data/filters.json`],
+        ["Providers (676)", `${base}/data/providers.json`],
+        ["Full Catalog", `${base}/data/catalog.full.json`],
+        ["By Category (example)", `${base}/data/by-category/llm.json`],
+        ["By Provider (example)", `${base}/data/by-provider/openai.json`],
+      ];
+      $("apiBox").innerHTML = endpoints.map(([label, url]) => `
+        <div class="api-row">
+          <div><strong>${label}:</strong> <code>${url}</code></div>
+          <button type="button" data-copy="${url}">${UI[state.lang].copy}</button>
+        </div>
+      `).join("");
+      $("apiBox").querySelectorAll("button[data-copy]").forEach((btn) => {
+        btn.onclick = async () => {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          btn.textContent = UI[state.lang].copied;
+          setTimeout(() => { btn.textContent = UI[state.lang].copy; }, 1200);
+        };
+      });
+    }
+
+    function populateSelect(id, items, includeAll = true, labelFn = (x) => x.label[state.lang]) {
+      const sel = $(id);
+      const prev = sel.value;
+      sel.innerHTML = "";
+      if (includeAll) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = UI[state.lang].all;
+        sel.appendChild(opt);
+      }
+      for (const item of items) {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = labelFn(item);
+        sel.appendChild(opt);
+      }
+      if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    }
+
+    function applyI18n() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang;
+      $("subtitle").textContent = t.subtitle;
+      $("q").placeholder = t.searchPh;
+      $("themeBtn").textContent = state.theme === "dark" ? t.light : t.dark;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t[el.dataset.i18n];
+      });
+      if (state.filters) {
+        populateSelect("mode", state.filters.deployment_modes);
+        populateSelect("category", state.filters.primary_categories);
+        populateSelect("hardware", state.filters.hardware_tiers, true, (x) => (x.short_label || x.label)[state.lang]);
+        populateSelect("pricing", state.filters.pricing_tiers);
+        populateSelect("sort", state.filters.sort_options, false);
+        if (!$("sort").value) $("sort").value = "downloads_desc";
+      }
+      renderApiBox();
+    }
+
+    function filterAndSort() {
+      const q = $("q").value.trim().toLowerCase();
+      const mode = $("mode").value;
+      const category = $("category").value;
+      const hardware = $("hardware").value;
+      const pricing = $("pricing").value;
+      const hideDep = $("hideDeprecated").checked;
+      const onlyOpen = $("onlyOpenWeight").checked;
+      const sortId = $("sort").value;
+
+      let list = state.models.filter((m) => {
+        if (hideDep && m.flags && m.flags.is_deprecated) return false;
+        if (onlyOpen && !m.is_open_weight) return false;
+        if (mode && m.deployment_mode !== mode) return false;
+        if (category && m.primary_category !== category) return false;
+        if (hardware && m.hardware_tier !== hardware) return false;
+        if (pricing && m.pricing_tier !== pricing) return false;
+        if (q) {
+          const hay = `${m.name} ${m.id} ${m.provider_name} ${(m.summary && m.summary[state.lang]) || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sortDef = state.filters.sort_options.find((s) => s.id === sortId);
+      if (sortDef) {
+        const { field, direction } = sortDef;
+        const dir = direction === "asc" ? 1 : -1;
+        list.sort((a, b) => {
+          const av = a[field], bv = b[field];
+          const aNull = av == null || av === "";
+          const bNull = bv == null || bv === "";
+          if (aNull && bNull) return a.name.localeCompare(b.name);
+          if (aNull) return 1;
+          if (bNull) return -1;
+          if (typeof av === "string") return av.localeCompare(bv) * dir;
+          return (av - bv) * dir;
+        });
+      }
+
+      state.filtered = list;
+      state.shown = 48;
+      renderGrid();
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderGrid() {
+      const t = UI[state.lang];
+      const grid = $("grid");
+      const status = $("status");
+      const total = state.models.length;
+      const list = state.filtered;
+      $("counter").textContent = t.showing(list.length, total);
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        status.style.display = "block";
+        status.textContent = t.empty;
+        $("loadMoreWrap").style.display = "none";
+        return;
+      }
+
+      status.style.display = "none";
+      const slice = list.slice(0, state.shown);
+
+      grid.innerHTML = slice.map((m) => {
+        const catLabel = (state.maps.cat[m.primary_category]?.label?.[state.lang]) || m.primary_category;
+        const hwObj = state.maps.hw[m.hardware_tier];
+        const hwLabel = (hwObj?.short_label?.[state.lang] || hwObj?.label?.[state.lang]) || m.hardware_tier;
+        const modeLabel = (state.maps.mode[m.deployment_mode]?.label?.[state.lang]) || m.deployment_mode;
+        const params = fmtParams(m.params_total_b);
+        const ctx = m.context_length ? `${fmtNum(m.context_length)} ctx` : null;
+        const vram = m.min_vram_gb ? `${m.min_vram_gb} GB VRAM` : null;
+        const logoInvert = m.logo_mono_dark ? "invert-dark" : "";
+        const provInvert = m.provider_logo_mono_dark ? "invert-dark" : "";
+
+        return `
+          <article class="card" data-id="${escapeHtml(m.id)}" data-cat="${escapeHtml(m.primary_category)}">
+            <div class="card-head">
+              <div class="model-icon">
+                <img class="${logoInvert}" src="${assetUrl(m.logo)}" alt="${escapeHtml(m.name)}" loading="lazy" />
+              </div>
+              <div class="card-titles">
+                <div class="card-name" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</div>
+                <div class="card-provider">
+                  <img class="${provInvert}" src="${assetUrl(m.provider_logo)}" alt="${escapeHtml(m.provider_name)}" loading="lazy" />
+                  <span>${escapeHtml(m.provider_name)}</span>
+                </div>
+              </div>
+            </div>
+            <p class="summary">${escapeHtml(m.summary?.[state.lang] || m.summary?.en || "")}</p>
+            <div class="badges">
+              <span class="badge mode-${escapeHtml(m.deployment_mode)}">${escapeHtml(modeLabel)}</span>
+              <span class="badge">${escapeHtml(catLabel)}</span>
+              <span class="badge price">${escapeHtml(fmtPrice(m))}</span>
+              <span class="badge">${escapeHtml(vram || hwLabel)}</span>
+              ${params ? `<span class="badge">${params}</span>` : ""}
+              ${ctx ? `<span class="badge">${ctx}</span>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const left = list.length - slice.length;
+      if (left > 0) {
+        $("loadMoreWrap").style.display = "block";
+        $("loadMoreBtn").textContent = t.loadMore(left);
+      } else {
+        $("loadMoreWrap").style.display = "none";
+      }
+    }
+
+    async function openModal(id, category) {
+      const t = UI[state.lang];
+      const idxItem = state.models.find((m) => m.id === id);
+      if (!idxItem) return;
+
+      $("modalTitle").textContent = idxItem.name;
+      $("modalIcon").innerHTML = `<img class="${idxItem.logo_mono_dark ? "invert-dark" : ""}" src="${assetUrl(idxItem.logo)}" alt="" />`;
+      $("modalSub").innerHTML = `
+        <img class="${idxItem.provider_logo_mono_dark ? "invert-dark" : ""}" src="${assetUrl(idxItem.provider_logo)}" alt="" />
+        <span>${escapeHtml(idxItem.provider_name)} · <code>${escapeHtml(idxItem.id)}</code></span>
+      `;
+      $("modalBody").innerHTML = `<p style="color:var(--muted)">${t.loadingFull}</p>`;
+      $("modal").showModal();
+
+      // Lazy-load full model details from data/by-category/<category>.json
+      let full = null;
+      try {
+        if (!state.categoryCache.has(category)) {
+          const res = await fetch(`${API_BASE}/data/by-category/${category}.json`);
+          const doc = await res.json();
+          const byId = new Map((doc.models || []).map((x) => [x.id, x]));
+          state.categoryCache.set(category, byId);
+        }
+        full = state.categoryCache.get(category).get(id);
+      } catch (err) {
+        console.error(err);
+      }
+
+      const d = full || idxItem;
+      const desc = d.i18n?.description?.[state.lang] || d.i18n?.summary?.[state.lang] || idxItem.summary?.[state.lang] || "";
+      const hw = d.hardware || {};
+      const specs = d.specs || {};
+      const lic = d.license || {};
+      const links = d.links || {};
+
+      const vramText = hw.runnable_locally
+        ? `${hw.min_vram_gb ?? "—"} GB VRAM / ${hw.min_ram_gb ?? "—"} GB RAM`
+        : (state.maps.hw[idxItem.hardware_tier]?.short_label?.[state.lang] || "Cloud Only");
+
+      const linkButtons = [
+        ["Hugging Face", links.hugging_face],
+        ["OpenRouter", links.openrouter],
+        ["Docs", links.docs],
+        ["Homepage", links.homepage],
+        ["Ollama", links.ollama],
+      ].filter(([, url]) => Boolean(url));
+
+      const quants = hw.quantizations
+        ? Object.entries(hw.quantizations).filter(([, v]) => v != null)
+            .map(([k, v]) => `${k.replace("_vram_gb", "").toUpperCase()}: ${v} GB`).join(" · ")
+        : "";
+
+      $("modalBody").innerHTML = `
+        <p style="margin-top:0;font-size:13.5px;">${escapeHtml(desc)}</p>
+        <div class="kv-grid">
+          <div class="kv"><div class="k">${t.price}</div><div class="v">${escapeHtml(fmtPrice(idxItem))}</div></div>
+          <div class="kv"><div class="k">${t.vram}</div><div class="v">${escapeHtml(vramText)}</div></div>
+          <div class="kv"><div class="k">${t.params}</div><div class="v">${fmtParams(specs.params_total_b || idxItem.params_total_b) || "—"}${specs.params_active_b ? ` (${fmtParams(specs.params_active_b)} active)` : ""}</div></div>
+          <div class="kv"><div class="k">${t.context}</div><div class="v">${fmtNum(specs.context_length || idxItem.context_length)}</div></div>
+          <div class="kv"><div class="k">${t.license}</div><div class="v">${escapeHtml(lic.name || idxItem.license_group || "—")}</div></div>
+          <div class="kv"><div class="k">${t.downloads}</div><div class="v">${fmtNum(d.metrics?.hf_downloads ?? idxItem.hf_downloads)}</div></div>
+        </div>
+        ${quants ? `<p style="font-size:12.5px;color:var(--muted);margin:6px 0;"><strong>VRAM (Quantizations):</strong> ${escapeHtml(quants)}</p>` : ""}
+        ${linkButtons.length ? `<div class="links-row">${linkButtons.map(([name, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${name} ↗</a>`).join("")}</div>` : ""}
+        <details>
+          <summary>${t.rawJson}</summary>
+          <pre class="json-view">${escapeHtml(JSON.stringify(d, null, 2))}</pre>
+        </details>
+      `;
+    }
+
+    async function init() {
+      applyI18n();
+      try {
+        const [filtersDoc, indexDoc] = await Promise.all([
+          fetch(`${API_BASE}/data/filters.json`).then((r) => r.json()),
+          fetch(`${API_BASE}/data/catalog.index.json`).then((r) => r.json()),
+        ]);
+
+        state.filters = filtersDoc;
+        state.models = indexDoc.models || [];
+        filtersDoc.primary_categories.forEach((x) => { state.maps.cat[x.id] = x; });
+        filtersDoc.hardware_tiers.forEach((x) => { state.maps.hw[x.id] = x; });
+        filtersDoc.deployment_modes.forEach((x) => { state.maps.mode[x.id] = x; });
+        filtersDoc.pricing_tiers.forEach((x) => { state.maps.price[x.id] = x; });
+
+        applyI18n();
+        filterAndSort();
+      } catch (err) {
+        $("status").textContent = `Error loading JSON API: ${err.message}`;
+      }
+    }
+
+    // Event wiring
+    let searchTimer;
+    $("q").addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(filterAndSort, 120);
+    });
+    ["mode", "category", "hardware", "pricing", "sort", "hideDeprecated", "onlyOpenWeight"].forEach((id) => {
+      $(id).addEventListener("change", filterAndSort);
+    });
+    $("resetBtn").onclick = () => {
+      $("q").value = "";
+      $("mode").value = "";
+      $("category").value = "";
+      $("hardware").value = "";
+      $("pricing").value = "";
+      $("sort").value = "downloads_desc";
+      $("hideDeprecated").checked = true;
+      $("onlyOpenWeight").checked = false;
+      filterAndSort();
+    };
+    $("loadMoreBtn").onclick = () => {
+      state.shown += 48;
+      renderGrid();
+    };
+    $("grid").onclick = (e) => {
+      const card = e.target.closest(".card");
+      if (card) openModal(card.dataset.id, card.dataset.cat);
+    };
+    $("closeModal").onclick = () => $("modal").close();
+    $("modal").addEventListener("click", (e) => {
+      if (e.target === $("modal")) $("modal").close();
+    });
+    $("toggleApiBtn").onclick = () => $("apiBox").classList.toggle("open");
+    $("themeBtn").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = state.theme;
+      $("themeBtn").textContent = state.theme === "dark" ? UI[state.lang].light : UI[state.lang].dark;
+    };
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.onclick = () => {
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b === btn));
+        applyI18n();
+        renderGrid();
+      };
+    });
+
+    init();
+  </script>
+</body>
+</html>
